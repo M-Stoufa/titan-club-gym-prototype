@@ -194,6 +194,23 @@
         display: grid;
         grid-template-columns: 1fr auto;
       }
+      @media (max-width: 768px) {
+        .raffle__form {
+          grid-template-columns: 1fr;
+        }
+        .raffle__submit {
+          width: 100%;
+          justify-self: stretch;
+        }
+        .raffle__intro {
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+        }
+        .raffle__sub {
+          max-width: 100%;
+        }
+      }
       .raffle__form .field {
         display: flex;
         flex-direction: column;
