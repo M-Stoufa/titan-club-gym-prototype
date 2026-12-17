@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TITAN CLUB GYM — Maquette de refonte visuelle</title>
+    <meta
+      name="description"
+      content="Maquette de démonstration pour TITAN CLUB GYM, salle de sport à Grombalia (Nabeul) : musculation, cours collectifs, spinning, boxe, pilates, kids, tarifs, planning et coach privé."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#060907" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preload" as="image" href="./assets/img/2.webp" fetchpriority="high" />
+    <link rel="icon" type="image/png" href="./assets/img/brand/titan_favicon_circle.png" />
+    <link rel="icon" type="image/png" href="./assets/img/brand/titan_favicon_circle.png" />
+    <link rel="apple-touch-icon" href="./assets/img/brand/titan_favicon_circle.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TITAN" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+    <div class="demo-strip" role="note" aria-label="Information sur la maquette">
+      <div class="container demo-strip__inner">
+        <span class="demo-strip__dot" aria-hidden="true"></span>
+        <span>Maquette de démonstration — aucun formulaire n’envoie de données réelles.</span>
+      </div>
+    </div>
+
+    <header class="site-header theme-dark" id="siteHeader">
+      <div class="container header__inner">
+        <a class="brand" href="#accueil" aria-label="TITAN CLUB GYM — Accueil">
+          <picture class="brand__lockup">
+            <source
+              media="(min-width: 1200px)"
+              srcset="./assets/img/brand/titan-club-gym-horizontal.png"
+            />
+            <img
+              class="brand__logo"
+              src="./assets/img/brand/titan_logo_green_gradient.png"
+              alt="TITAN CLUB GYM"
+            />
+          </picture>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navigation principale">
+          <a href="#visite">Le club</a>
+          <a href="#disciplines">Disciplines</a>
+          <a href="#planning">Planning</a>
+          <a href="#kids">Kids</a>
+          <a href="#tarifs">Tarifs</a>
+          <a href="#coach">Coach privé</a>
+          <a href="#affiches">Programmes</a>
+          <a href="#acces">Contact</a>
+        </nav>
+
+        <div class="header__actions">
+          <a
+            class="btn btn--wa btn--sm header__wa"
+            data-wa
+            href="#"
+            target="_blank"
+            rel="noopener"
+            aria-label="Écrire sur WhatsApp au 29 77 33 19"
+          >
+            <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
+            <span class="header__wa-text">WhatsApp</span>
+          </a>
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            aria-label="Ouvrir le menu"
+          >
+            <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu theme-dark" id="mobileMenu" hidden>
+      <div class="mobile-menu__inner">
+        <nav aria-label="Navigation mobile">
+          <ul class="mobile-nav">
+            <li><a href="#visite"><span class="mobile-nav__idx" aria-hidden="true">01</span>Le club</a></li>
+            <li><a href="#disciplines"><span class="mobile-nav__idx" aria-hidden="true">02</span>Disciplines</a></li>
+            <li><a href="#planning"><span class="mobile-nav__idx" aria-hidden="true">03</span>Planning</a></li>
+            <li><a href="#kids"><span class="mobile-nav__idx" aria-hidden="true">04</span>Kids</a></li>
+            <li><a href="#tarifs"><span class="mobile-nav__idx" aria-hidden="true">05</span>Tarifs</a></li>
+            <li><a href="#coach"><span class="mobile-nav__idx" aria-hidden="true">06</span>Coach privé</a></li>
+            <li><a href="#affiches"><span class="mobile-nav__idx" aria-hidden="true">07</span>Programmes</a></li>
+            <li><a href="#acces"><span class="mobile-nav__idx" aria-hidden="true">08</span>Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="mobile-menu__quick" aria-label="Accès rapides">
+          <p class="mobile-menu__quick-title">Accès rapide</p>
+          <div class="mobile-quick-links">
+            <a href="#actu">Actualités</a>
+            <a href="#tirage">Tirage au sort</a>
+            <a href="#abo">Mon abonnement</a>
+            <a href="#horaires">Horaires</a>
+          </div>
+        </nav>
+        <div class="mobile-menu__actions">
+          <a class="btn btn--wa btn--block" data-wa href="#" target="_blank" rel="noopener">
+            <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
+            WhatsApp · 29 77 33 19
+          </a>
+          <a class="btn btn--outline btn--block" data-tel-link href="tel:+21629773319">
+            <span class="icon-slot" data-icon="phone" aria-hidden="true"></span>
+            Appeler · 29 77 33 19
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <main id="contenu" tabindex="-1">
+      <!-- ============ HERO ============ -->
+      <section class="hero theme-dark" id="accueil" aria-labelledby="hero-title">
+        <div class="hero__media" aria-hidden="true">
+          <img
+            class="hero__img"
+            src="./assets/img/2.webp"
+            alt=""
+            width="1223"
+            height="800"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__deco" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="hero__tag">
+              <span class="hero__tag-line" aria-hidden="true"></span>
+              Stronger than yesterday
+            </p>
+            <h1 class="hero__title" id="hero-title">
+              Entraîne-toi<br />
+              chez <span class="accent">TITAN</span>
+              <span class="hero__club">Club Gym</span>
+            </h1>
+            <p class="hero__lead">
+              Musculation, cours collectifs, spinning, boxe, pilates et activités pour les enfants.
+              Réserve ta place en un clic.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" data-spin-link href="#" target="_blank" rel="noopener">
+                Réserver le spinning
+                <span class="icon-slot" data-icon="arrowRight" aria-hidden="true"></span>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#coach">
+                Coach privé
+                <span class="icon-slot" data-icon="arrowRight" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+          <div class="hero__meta">
+            <p class="status-pill" id="heroStatus">
+              <span class="status-dot" id="heroStatusDot" aria-hidden="true"></span>
+              <span id="heroStatusText">Chargement des horaires…</span>
+            </p>
+            <p class="hero__loc">
+              <span class="icon-slot" data-icon="mapPin" aria-hidden="true"></span>
+              Grombalia · Nabeul
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <span>Musculation</span><i>·</i><span>Cours collectifs</span><i>·</i><span>Spinning</span><i>·</i
+            ><span>Boxe</span><i>·</i><span>Pilates</span><i>·</i><span>Kids</span><i>·</i>
+          </div>
+          <div class="ticker__group">
+            <span>Musculation</span><i>·</i><span>Cours collectifs</span><i>·</i><span>Spinning</span><i>·</i
+            ><span>Boxe</span><i>·</i><span>Pilates</span><i>·</i><span>Kids</span><i>·</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ ACTUALITÉS + TIRAGE ============ -->
+      <section class="section section--news theme-light" id="actu" aria-labelledby="actu-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Le club</p>
+              <h2 class="section-title" id="actu-title">Actualités <span class="accent">&amp; promos</span></h2>
+            </div>
+            <p class="section-lead">Les nouvelles du club, au même endroit.</p>
+          </header>
+
+          <div class="news-grid">
+            <figure class="news-photo">
+              <img
+                src="./assets/img/5.webp"
+                alt="Drapeau TITAN Club Gym sur la piste lors d’un événement extérieur"
+                width="756"
+                height="1344"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span class="news-photo__tag">Le club</span>
+                <span>Événement extérieur TITAN Club Gym</span>
+              </figcaption>
+            </figure>
+
+            <div class="news-lead">
+              <div class="news-card__head">
+                <span class="news-card__icon" data-icon="megaphone" aria-hidden="true"></span>
+                <div>
+                  <p class="news-card__eyebrow">Fil d’actualités</p>
+                  <h3 class="news-card__title">Aucune actualité réelle chargée dans cette maquette</h3>
+                </div>
+              </div>
+              <p class="news-card__text">
+                Les actualités et promotions sont publiées depuis le système du club. Dans cette
+                maquette de démonstration, le flux d’actualités n’est pas connecté : rien n’est
+                inventé ni affiché à la place des vraies nouvelles.
+              </p>
+              <div class="news-card__actions">
+                <span class="badge badge--demo">Démonstration</span>
+                <a
+                  class="btn btn--outline"
+                  data-wa="je souhaite avoir les actualités du club."
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
+                  Demander sur WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="raffle theme-dark" id="tirage">
+            <div class="raffle__intro">
+              <span class="raffle__icon" data-icon="gift" aria-hidden="true"></span>
+              <div>
+                <p class="raffle__kicker">Jeu du club</p>
+                <h3 class="raffle__title" id="tirage-title">Tirage au sort gratuit</h3>
+                <p class="raffle__sub">
+                  <span class="badge badge--demo">Démonstration</span>
+                  <span>Aperçu du formulaire — le service du club n’est pas connecté.</span>
+                </p>
+              </div>
+            </div>
+            <div class="raffle__body">
+              <form class="raffle__form" id="tgForm" novalidate>
+                <div class="field">
+                  <label for="tgNom">Prénom et nom</label>
+                  <input
+                    id="tgNom"
+                    name="nom"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Prénom et nom"
+                    autocomplete="name"
+                    required
+                    aria-describedby="tgNomErr"
+                  />
+                  <p class="field__error" id="tgNomErr" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="tgTel">Téléphone</label>
+                  <input
+                    id="tgTel"
+                    name="tel"
+                    type="tel"
+                    inputmode="tel"
+                    maxlength="20"
+                    placeholder="Téléphone (ex : 29 77 33 19)"
+                    autocomplete="tel"
+                    required
+                    aria-describedby="tgTelErr tgRule"
+                  />
+                  <p class="field__error" id="tgTelErr" role="alert"></p>
+                </div>
+                <button class="btn btn--primary raffle__submit" type="submit">
+                  Je participe
+                  <span class="icon-slot" data-icon="arrowRight" aria-hidden="true"></span>
+                </button>
+              </form>
+              <p class="raffle__rule" id="tgRule">
+                Une seule participation par numéro. Ton numéro sert uniquement à te contacter si tu gagnes.
+              </p>
+              <div class="form-result" id="tgRes" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VISITE / LE CLUB EN IMAGES ============ -->
+      <section class="section section--visit theme-dark" id="visite" aria-labelledby="visite-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Visite</p>
+              <h2 class="section-title" id="visite-title">Le club <span class="accent">en images</span></h2>
+            </div>
+            <p class="section-lead">Comme si tu y étais</p>
+          </header>
+
+          <!-- Panorama 360 -->
+          <div class="pano-block">
+            <div class="pano-card" id="panoCard">
+              <div class="pano__frame">
+                <div
+                  class="pano__viewport"
+                  id="pano"
+                  tabindex="0"
+                  role="group"
+                  aria-label="Panorama interactif de la salle — glisse ou utilise les flèches gauche et droite pour regarder autour"
+                >
+                  <img class="pano__img" id="panoImg" alt="" draggable="false" decoding="async" />
+                </div>
+                <span class="pano__tag" id="panoTag">Panorama</span>
+                <span class="pano__hint" id="panoHint">⇆ Glisse pour regarder autour</span>
+                <button class="pano__arrow pano__arrow--prev" type="button" id="panoPrev" aria-label="Panorama précédent">
+                  <span class="icon-slot" data-icon="chevronLeft" aria-hidden="true"></span>
+                </button>
+                <button class="pano__arrow pano__arrow--next" type="button" id="panoNext" aria-label="Panorama suivant">
+                  <span class="icon-slot" data-icon="chevronRight" aria-hidden="true"></span>
+                </button>
+                <button
+                  class="pano__full"
+                  type="button"
+                  id="panoFull"
+                  aria-label="Afficher le panorama en plein écran"
+                  aria-pressed="false"
+                >
+                  <span class="icon-slot" data-icon="expand" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="pano__meta">
+                <div class="pano__zones" id="panoZones" role="group" aria-label="Zones du panorama"></div>
+                <p class="pano__pos" id="panoPos" aria-live="polite">1 / 15 · Extérieur</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Galerie photos -->
+          <div class="gallery-block">
+            <div class="block-head">
+              <div>
+                <h3 class="block-title">Galerie photos</h3>
+                <p class="block-note" id="tourPos">1 / 17 · Entrée</p>
+              </div>
+              <div class="gallery-controls">
+                <button class="round-btn" type="button" id="tourPrev" aria-label="Photo précédente">
+                  <span class="icon-slot" data-icon="chevronLeft" aria-hidden="true"></span>
+                </button>
+                <button class="round-btn" type="button" id="tourNext" aria-label="Photo suivante">
+                  <span class="icon-slot" data-icon="chevronRight" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <div class="gallery-zones" id="zones" role="group" aria-label="Zones de la galerie photos"></div>
+            <div class="tour" id="tour" tabindex="0" role="region" aria-label="Galerie photos de la salle — glisse pour parcourir"></div>
+            <p class="block-hint">Touche les flèches ou glisse les photos. Touche une photo pour l’agrandir.</p>
+          </div>
+
+          <!-- Vidéo + photos originales -->
+          <div class="visit-media">
+            <div class="video-card">
+              <div class="video-card__head">
+                <h3 class="block-title">Visite en vidéo</h3>
+                <p class="block-note">La salle en mouvement</p>
+              </div>
+              <div class="video-card__frame">
+                <video
+                  id="tourVideo"
+                  controls
+                  playsinline
+                  muted
+                  preload="none"
+                  width="540"
+                  height="960"
+                  poster="./assets/img/live/visite-poster.jpg"
+                  aria-label="Vidéo de visite de la salle TITAN Club Gym"
+                >
+                  <source src="./assets/img/live/visite.mp4" type="video/mp4" />
+                  Ton navigateur ne prend pas en charge la lecture vidéo.
+                </video>
+              </div>
+            </div>
+
+            <div class="mosaic-card">
+              <div class="mosaic-card__head">
+                <h3 class="block-title">Photos originales</h3>
+                <p class="block-note">Fournies par le club</p>
+              </div>
+              <div class="mosaic" id="clubMosaic"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NOS DISCIPLINES ============ -->
+      <section class="section section--disciplines theme-light" id="disciplines" aria-labelledby="disciplines-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Nos disciplines</p>
+              <h2 class="section-title" id="disciplines-title">Nos <span class="accent">disciplines</span></h2>
+            </div>
+            <p class="section-lead">
+              Musculation, cours collectifs, spinning, boxe, pilates et kids : les activités du club
+              en un coup d’œil.
+            </p>
+          </header>
+
+          <div class="disc-grid" id="disciplinesGrid"></div>
+          <p class="disc-foot">
+            Photos originales des espaces du club —
+            <a href="#visite">retrouve toute la visite en images</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ PLANNING ============ -->
+      <section class="section section--planning theme-dark" id="planning" aria-labelledby="planning-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Planning</p>
+              <h2 class="section-title" id="planning-title">Planning <span class="accent">de la semaine</span></h2>
+            </div>
+            <p class="section-lead">Touchez un jour pour voir les cours.</p>
+          </header>
+
+          <div class="schedule">
+            <div class="day-tabs" id="days" role="tablist" aria-label="Jours de la semaine"></div>
+            <div class="schedule__panel" id="schedulePanel" role="tabpanel" aria-live="polite" tabindex="0">
+              <ul class="class-list" id="classes"></ul>
+            </div>
+          </div>
+          <p class="schedule__note">
+            Les cours kids du week-end sont aussi détaillés dans la section
+            <a href="#kids">Kids</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ KIDS ============ -->
+      <section class="section section--kids theme-kids" id="kids" aria-labelledby="kids-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Kids</p>
+              <h2 class="section-title" id="kids-title">Kids <span class="accent">week-end</span></h2>
+            </div>
+            <p class="section-lead section-lead--pill">Le week-end · 50 DT / mois</p>
+          </header>
+          <div class="kids-grid" id="kidsGrid"></div>
+          <div class="kids-cta">
+            <p>Une question sur les cours kids ou l’inscription&nbsp;?</p>
+            <a
+              class="btn btn--wa"
+              data-wa="je souhaite des informations sur le planning kids."
+              href="#"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
+              Demander sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TARIFS ============ -->
+      <section class="section section--pricing theme-light" id="tarifs" aria-labelledby="tarifs-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Tarifs</p>
+              <h2 class="section-title" id="tarifs-title">Tarifs <span class="accent">&amp; abonnements</span></h2>
+            </div>
+            <p class="section-lead">Accès libre à la salle</p>
+          </header>
+
+          <div class="pricing-board">
+            <div class="pricing-main">
+              <div class="prices-grid" id="tarifsGrid"></div>
+            </div>
+            <aside class="pricing-side" aria-label="Programmes spécifiques et assurance">
+              <h3 class="subheading">Programmes spécifiques <span>(1 mois)</span></h3>
+              <div class="prices-grid prices-grid--spec" id="tarifsSpecGrid"></div>
+              <div class="assurance" id="assuranceBox"></div>
+              <p class="pricing-note">
+                <span class="icon-slot" data-icon="info" aria-hidden="true"></span>
+                <span id="seanceNote">Séance à l’unité : renseignez-vous à la réception.</span>
+              </p>
+            </aside>
+          </div>
+
+          <div class="pricing-cta">
+            <p>Une question sur une formule ou une inscription ?</p>
+            <a class="btn btn--wa" data-wa="j’ai une question sur les tarifs et les inscriptions." href="#" target="_blank" rel="noopener">
+              <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
+              Écrire sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MON ABONNEMENT (bloc utilitaire) ============ -->
+      <section class="utility theme-dark" id="abo" aria-labelledby="abo-title">
+        <div class="container">
+          <div class="utility__head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Mon abonnement</p>
+              <h2 class="utility__title" id="abo-title">Mon <span class="accent">abonnement</span></h2>
+            </div>
+            <p class="section-lead">Combien de jours il me reste ?</p>
+          </div>
+
+          <div class="abo-grid">
+            <aside class="abo-info" aria-label="Informations sur la vérification d’abonnement">
+              <span class="abo-info__icon" data-icon="info" aria-hidden="true"></span>
+              <div>
+                <h3 class="abo-info__title">Système d’abonnement non connecté</h3>
+                <p class="abo-info__text">
+                  Cette maquette ne contacte pas le système d’abonnement du club. Aucune recherche
+                  réelle n’est effectuée et aucune donnée saisie n’est envoyée ni enregistrée.
+                </p>
+                <p class="abo-info__label">Dans la version en ligne, la recherche renvoie :</p>
+                <ul class="abo-info__list">
+                  <li><span class="icon-slot" data-icon="check" aria-hidden="true"></span>Les jours restants sur l’abonnement</li>
+                  <li><span class="icon-slot" data-icon="check" aria-hidden="true"></span>La formule et les dates de début et de fin</li>
+                  <li><span class="icon-slot" data-icon="check" aria-hidden="true"></span>L’état actif ou terminé de l’abonnement</li>
+                </ul>
+              </div>
+            </aside>
+
+            <form class="form-card" id="aboForm" novalidate>
+              <div class="form-card__head">
+                <h3 class="form-card__title">Vérifier mon abonnement</h3>
+                <span class="badge badge--demo">Démonstration</span>
+              </div>
+              <div class="form-card__fields">
+                <div class="field">
+                  <label for="aboMat">Matricule <span class="label-hint">(ton numéro à la salle)</span></label>
+                  <input
+                    id="aboMat"
+                    name="matricule"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="8"
+                    placeholder="Ex : 7708"
+                    autocomplete="off"
+                    required
+                    aria-describedby="aboMatErr"
+                  />
+                  <p class="field__error" id="aboMatErr" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="aboNom">Ton nom ou prénom</label>
+                  <input
+                    id="aboNom"
+                    name="nom"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Comme à l’inscription"
+                    autocomplete="name"
+                    required
+                    aria-describedby="aboNomErr"
+                  />
+                  <p class="field__error" id="aboNomErr" role="alert"></p>
+                </div>
+              </div>
+              <button class="btn btn--primary btn--block" type="submit">
+                <span class="icon-slot" data-icon="search" aria-hidden="true"></span>
+                Voir mon abonnement
+              </button>
+              <div class="form-result" id="aboRes" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COACH PRIVÉ ============ -->
+      <section class="section section--coach theme-light" id="coach" aria-labelledby="coach-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Coaching</p>
+              <h2 class="section-title" id="coach-title">Coach <span class="accent">privé</span></h2>
+            </div>
+            <p class="section-lead">Un programme rien que pour toi</p>
+          </header>
+
+          <form class="coach-card" id="coachForm" novalidate>
+            <p class="coach-card__intro">
+              Choisis ton coach, ton objectif et tes disponibilités : on te confirme ta première
+              séance sur WhatsApp.
+            </p>
+
+            <fieldset class="coach-picker">
+              <legend class="form-legend">Ton coach</legend>
+              <div class="coach-grid" id="coachList"></div>
+              <p class="field__error" id="cfCoachErr" role="alert"></p>
+            </fieldset>
+
+            <div class="coach-fields">
+              <div class="field">
+                <label for="cfNom">Nom et prénom</label>
+                <input
+                  id="cfNom"
+                  name="nom"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Ex : Sami Ben Ali"
+                  autocomplete="name"
+                  required
+                  aria-describedby="cfNomErr"
+                />
+                <p class="field__error" id="cfNomErr" role="alert"></p>
+              </div>
+              <div class="coach-fields__row">
+                <div class="field">
+                  <label for="cfObj">Objectif</label>
+                  <select id="cfObj" name="objectif"></select>
+                </div>
+                <div class="field">
+                  <label for="cfH">Heure préférée</label>
+                  <select id="cfH" name="heure"></select>
+                </div>
+              </div>
+              <fieldset class="field coach-days">
+                <legend class="field__label">Jours préférés</legend>
+                <div class="chip-group" id="cfJours"></div>
+                <p class="field__error" id="cfJoursErr" role="alert"></p>
+              </fieldset>
+              <button class="btn btn--primary btn--lg btn--block coach-submit" type="submit">
+                <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
+                Envoyer ma demande
+              </button>
+            </div>
+            <div class="form-result" id="cfRes" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ PROGRAMMES ============ -->
+      <section class="section section--posters theme-dark" id="affiches" aria-labelledby="affiches-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Programmes</p>
+              <h2 class="section-title" id="affiches-title">Programmes <span class="accent">de la semaine</span></h2>
+            </div>
+            <p class="section-lead">Un programme par jour, du lundi au dimanche.</p>
+          </header>
+
+          <div class="posters-head">
+            <p class="block-note" id="postersPos">1 / 7 · Lundi</p>
+            <div class="gallery-controls">
+              <button class="round-btn" type="button" id="postersPrev" aria-label="Programme précédent">
+                <span class="icon-slot" data-icon="chevronLeft" aria-hidden="true"></span>
+              </button>
+              <button class="round-btn" type="button" id="postersNext" aria-label="Programme suivant">
+                <span class="icon-slot" data-icon="chevronRight" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="posters" id="posters" tabindex="0" role="region" aria-label="Programmes de la semaine, du lundi au dimanche"></div>
+          <p class="block-hint">Touche une affiche pour l’agrandir.</p>
+        </div>
+      </section>
+
+      <!-- ============ INFOS PRATIQUES / ACCÈS / CONTACT ============ -->
+      <section class="section section--practical theme-light" id="horaires" aria-labelledby="horaires-title">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__main">
+              <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Infos pratiques</p>
+              <h2 class="section-title" id="horaires-title">Horaires <span class="accent">&amp; accès</span></h2>
+            </div>
+            <p class="section-lead">Titan Club Gym · Grombalia, Nabeul</p>
+          </header>
+
+          <div class="practical-grid">
+            <div class="practical-hours">
+              <div class="hours-status" id="hoursStatus">
+                <p class="hours-status__eyebrow">En ce moment</p>
+                <p class="hours-status__label" id="hoursStatusLabel">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Chargement…</span>
+                </p>
+                <p class="hours-status__today" id="hoursStatusToday"></p>
+                <p class="hours-status__loc">
+                  <span class="icon-slot" data-icon="mapPin" aria-hidden="true"></span>
+                  Titan Club Gym · Grombalia, Nabeul
+                </p>
+                <a class="btn btn--primary btn--sm hours-status__cta" href="#acces">
+                  Voir l’accès à la salle
+                  <span class="icon-slot" data-icon="arrowRight" aria-hidden="true"></span>
+                </a>
+              </div>
+              <div class="hours-card">
+                <div class="hours-card__head">
+                  <span class="icon-slot" data-icon="clock" aria-hidden="true"></span>
+                  <h3 class="block-title">Horaires d’ouverture</h3>
+                </div>
+                <div class="hours-list" id="hoursList"></div>
+              </div>
+            </div>
+
+            <div class="practical-contact" id="acces">
+              <h3 class="block-title practical-contact__title" id="acces-title">Nous contacter</h3>
+              <span id="contact" class="anchor-target" aria-hidden="true"></span>
+              <div class="contact-card">
+                <div class="contact-place">
+                  <span class="contact-place__icon" data-icon="mapPin" aria-hidden="true"></span>
+                  <div>
+                    <p class="contact-place__name">Titan Club Gym</p>
+                    <p class="contact-place__loc">Grombalia · Nabeul</p>
+                  </div>
+                </div>
+                <div class="contact-lines">
+                  <a class="contact-row" data-wa href="#" target="_blank" rel="noopener">
+                    <span class="contact-row__icon" data-icon="whatsapp" aria-hidden="true"></span>
+                    <span class="contact-row__body">
+                      <span class="contact-row__label">WhatsApp</span>
+                      <span class="contact-row__value">29 77 33 19</span>
+                    </span>
+                    <span class="contact-row__arrow" data-icon="arrowRight" aria-hidden="true"></span>
+                  </a>
+                  <a class="contact-row" data-tel-link href="tel:+21629773319">
+                    <span class="contact-row__icon" data-icon="phone" aria-hidden="true"></span>
+                    <span class="contact-row__body">
+                      <span class="contact-row__label">Appeler</span>
+                      <span class="contact-row__value">29 77 33 19</span>
+                    </span>
+                    <span class="contact-row__arrow" data-icon="arrowRight" aria-hidden="true"></span>
+                  </a>
+                  <a class="contact-row" data-maps-link href="#" target="_blank" rel="noopener">
+                    <span class="contact-row__icon" data-icon="mapPin" aria-hidden="true"></span>
+                    <span class="contact-row__body">
+                      <span class="contact-row__label">Voir sur Google Maps</span>
+                      <span class="contact-row__value">Horaires, photos et avis</span>
+                    </span>
+                    <span class="contact-row__arrow" data-icon="external" aria-hidden="true"></span>
+                  </a>
+                </div>
+                <a class="btn btn--primary btn--lg btn--block" data-directions-link href="#" target="_blank" rel="noopener">
+                  <span class="icon-slot" data-icon="navigation" aria-hidden="true"></span>
+                  Itinéraire jusqu’à la salle
+                </a>
+                <p class="contact-note">Les liens WhatsApp, téléphone et Google Maps ouvrent les destinations vérifiées du site actuel.</p>
+              </div>
+
+              <figure class="map-card">
+                <iframe
+                  class="map-card__frame"
+                  data-map-embed
+                  title="Carte TITAN CLUB GYM"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <figcaption class="map-card__caption">
+                  <span>TITAN CLUB GYM · Grombalia</span>
+                  <a data-maps-link href="#" target="_blank" rel="noopener">
+                    Ouvrir dans Google Maps
+                    <span class="icon-slot" data-icon="external" aria-hidden="true"></span>
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer theme-dark">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand brand--footer" href="#accueil" aria-label="TITAN CLUB GYM — Retour en haut">
+              <img
+                class="brand__logo"
+                src="./assets/img/brand/titan-club-gym-horizontal.png"
+                alt="TITAN CLUB GYM"
+                width="722"
+                height="226"
+                loading="lazy"
+              />
+            </a>
+            <p class="footer-slogan">Stronger than yesterday</p>
+            <p class="footer-demo">
+              <span class="badge badge--demo">Démonstration</span>
+              Maquette d’étude — aucun formulaire n’envoie de données réelles.
+            </p>
+          </div>
+
+          <nav class="footer-col" aria-label="Navigation de pied de page">
+            <p class="footer-heading">Explorer</p>
+            <ul class="footer-links">
+              <li><a href="#actu">Actualités</a></li>
+              <li><a href="#visite">Le club en images</a></li>
+              <li><a href="#disciplines">Disciplines</a></li>
+              <li><a href="#planning">Planning</a></li>
+              <li><a href="#kids">Kids</a></li>
+              <li><a href="#tarifs">Tarifs</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Navigation de pied de page — services">
+            <p class="footer-heading">Services</p>
+            <ul class="footer-links">
+              <li><a href="#abo">Mon abonnement</a></li>
+              <li><a href="#coach">Coach privé</a></li>
+              <li><a href="#affiches">Programmes</a></li>
+              <li><a href="#horaires">Horaires</a></li>
+              <li><a href="#tirage">Tirage au sort</a></li>
+              <li><a href="#acces">Accès &amp; contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <p class="footer-heading">Contact</p>
+            <ul class="footer-links footer-links--contact">
+              <li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp · 29 77 33 19</a></li>
+              <li><a data-tel-link href="tel:+21629773319">Appeler · 29 77 33 19</a></li>
+              <li><a data-maps-link href="#" target="_blank" rel="noopener">Google Maps · Grombalia, Nabeul</a></li>
+            </ul>
+            <p class="footer-heading footer-heading--hours">Horaires</p>
+            <ul class="footer-hours">
+              <li><span>Lundi – Vendredi</span><span>7h – 22h</span></li>
+              <li><span>Samedi</span><span>8h – 20h</span></li>
+              <li><span>Dimanche</span><span>10h – 17h</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© TITAN CLUB GYM · Stronger than yesterday</p>
+          <p class="footer-meta">
+            Maquette de démonstration · Refonte visuelle
+            <a href="#accueil">Haut de page <span class="icon-slot" data-icon="arrowUp" aria-hidden="true"></span></a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ INSTALL PROMPT ============ -->
+    <aside class="install-banner theme-dark" id="install" aria-label="Installer l’application TITAN" hidden>
+      <img
+        class="install-banner__icon"
+        src="./assets/img/brand/titan-emblem-256.png"
+        alt=""
+        width="204"
+        height="256"
+      />
+      <div class="install-banner__text">
+        <strong>Installe l’appli TITAN</strong>
+        <span id="instTxt">Ajoute-la à ton écran d’accueil.</span>
+      </div>
+      <button class="btn btn--primary btn--sm" id="instOk" type="button">Installer</button>
+      <button
+        class="icon-btn install-banner__close"
+        id="instX"
+        type="button"
+        aria-label="Fermer l’invitation à installer l’application"
+      >
+        <span class="icon-slot" data-icon="x" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Aperçu de l’image"
+      hidden
+    >
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__dialog">
+        <div class="lightbox__bar">
+          <p class="lightbox__meta">
+            <span class="lightbox__counter" id="lightboxIndex"></span>
+            <span class="lightbox__title" id="lightboxTitle"></span>
+          </p>
+          <button
+            class="icon-btn lightbox__close"
+            type="button"
+            data-lightbox-close
+            aria-label="Fermer l’aperçu"
+          ></button>
+        </div>
+        <figure class="lightbox__stage">
+          <button class="lightbox__nav lightbox__nav--prev" type="button" id="lightboxPrev" aria-label="Image précédente"></button>
+          <img class="lightbox__img" id="lightboxImg" alt="" />
+          <button class="lightbox__nav lightbox__nav--next" type="button" id="lightboxNext" aria-label="Image suivante"></button>
+        </figure>
+        <p class="lightbox__caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript-note">
+        Cette maquette interactive a besoin de JavaScript pour afficher le planning, la galerie,
+        les programmes et les formulaires. Aucune donnée n’est envoyée.
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

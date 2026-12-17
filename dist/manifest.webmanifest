@@ -1,0 +1,32 @@
+{
+  "name": "TITAN CLUB GYM",
+  "short_name": "TITAN",
+  "description": "Maquette de démonstration — TITAN CLUB GYM, salle de sport à Grombalia (Nabeul).",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04130c",
+  "theme_color": "#04130c",
+  "icons": [
+    {
+      "src": "./assets/img/brand/titan-emblem-128.png",
+      "sizes": "102x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/brand/titan-emblem-256.png",
+      "sizes": "204x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/brand/titan-emblem-512.png",
+      "sizes": "408x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
