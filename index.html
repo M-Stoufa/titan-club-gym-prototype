@@ -19,6 +19,22 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <script type="module" crossorigin src="./assets/index-Btv7ijj1.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BYHHfxej.css">
+    <style>
+      .install-banner__icon-wrapper {
+        width: 192px;
+        height: 192px;
+        background: #070907;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .install-banner__icon-wrapper img {
+        width: 128px;
+        height: 128px;
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -795,13 +811,15 @@
 
     <!-- ============ INSTALL PROMPT ============ -->
     <aside class="install-banner" id="install" aria-label="Installer l’application TITAN" hidden>
-      <img
-        class="install-banner__icon"
-        src="./assets/img/brand/titan_logo_green_gradient.png"
-        alt=""
-        width="192"
-        height="192"
-      />
+      <div class="install-banner__icon-wrapper">
+        <img
+          class="install-banner__icon"
+          src="./assets/img/brand/titan_logo_green_gradient.png"
+          alt=""
+          width="192"
+          height="192"
+        />
+      </div>
       <div class="install-banner__text">
         <strong>Installe l’appli TITAN</strong>
         <span id="instTxt">Ajoute-la à ton écran d’accueil.</span>
