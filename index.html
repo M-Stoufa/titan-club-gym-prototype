@@ -104,6 +104,165 @@
         border: 1px solid #8be83261;
         background: #5cbb121c;
       }
+      /* ============ PROFESSIONAL RAFFLE SECTION ============ */
+      .raffle-section {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 3rem;
+      }
+      .raffle-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(139,232,50,0.15), transparent 50%);
+        pointer-events: none;
+      }
+      .raffle-section .raffle {
+        background: linear-gradient(135deg, #0b0f0b 0%, #070907 100%);
+        border: 2px solid var(--green-bright);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 1px rgba(139,232,50,0.15);
+        position: relative;
+        overflow: hidden;
+      }
+      .raffle-section .raffle::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to left, rgba(139,232,50,0.08), transparent);
+        pointer-events: none;
+      }
+      .raffle__intro {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+      .raffle__icon {
+        width: 64px;
+        height: 64px;
+        color: var(--green-bright);
+        background: linear-gradient(135deg, #8be832, #5cbb12);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(139,232,50,0.35), inset 0 1px rgba(255,255,255,0.2);
+        border: none;
+      }
+      .raffle__icon svg {
+        width: 28px;
+        height: 28px;
+        fill: var(--white);
+      }
+      .raffle__title {
+        font-size: clamp(1.75rem, 4vw, 2.2rem);
+        font-weight: 800;
+        color: #f3f6f1;
+        margin: 0;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+      .raffle__sub {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.5;
+        margin: 0.5rem 0 0;
+      }
+      .badge--demo {
+        display: inline-block;
+        background: rgba(139,232,50,0.12);
+        color: #8be832;
+        border: 1px solid rgba(139,232,50,0.3);
+        border-radius: 999px;
+        padding: 0.25rem 0.6rem;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .raffle__form {
+        gap: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+      }
+      .raffle__form .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 0;
+      }
+      .raffle__form label {
+        color: var(--green-bright);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .raffle__form input {
+        border-radius: 14px;
+        border: 2px solid var(--line-strong);
+        min-height: 52px;
+        color: var(--text);
+        background: rgba(0,0,0,0.4);
+        padding: 0 1rem;
+        font-size: 0.98rem;
+        font-weight: 550;
+        transition: all 0.2s ease;
+        width: 100%;
+      }
+      .raffle__form input::placeholder {
+        color: rgba(255,255,255,0.35);
+      }
+      .raffle__form input:focus {
+        outline: none;
+        border-color: var(--green-bright);
+        background: rgba(0,0,0,0.3);
+        box-shadow: 0 0 0 4px rgba(139,232,50,0.15);
+      }
+      .raffle__submit {
+        justify-self: end;
+        min-width: 200px;
+        min-height: 52px;
+        padding: 0 2rem;
+        font-size: 1.05rem;
+        font-weight: 800;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #8be832, #5cbb12);
+        color: #0b0f0b;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .raffle__submit:hover {
+        box-shadow: 0 0 30px rgba(139,232,50,0.45);
+        transform: translateY(-1px);
+      }
+      .raffle__submit:active {
+        transform: translateY(1px);
+      }
+      .raffle__rule {
+        color: var(--muted-2);
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-top: 1.5rem;
+      }
+      .form-result {
+        margin-top: 1.75rem;
+        padding: 1.25rem 1.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(139,232,50,0.3);
+        background: rgba(139,232,50,0.08);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      }
   </style>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu principal</a>
