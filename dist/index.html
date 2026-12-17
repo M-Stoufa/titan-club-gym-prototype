@@ -14,7 +14,6 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="image" href="./assets/img/2.webp" fetchpriority="high" />
     <link rel="icon" type="image/png" href="./assets/img/brand/titan_logo_green_gradient.png" />
-    <link rel="icon" type="image/png" href="./assets/img/brand/titan_logo_green_gradient.png" />
     <link rel="apple-touch-icon" href="./assets/img/brand/titan_logo_green_gradient.png" />
     <style>
       .install-banner__icon-wrapper {
@@ -32,6 +31,80 @@
         width: 56px;
         height: 56px;
         border: none;
+      }
+      .raffle-section {
+        background: linear-gradient(135deg, #5cbb122e 0%, #5cbb10d 42%, #ffffff05 100%);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid #8be8324d;
+        padding: clamp(20px, 3.4vw, 34px);
+        margin: 0 auto 2.5rem;
+        max-width: 1200px;
+      }
+      .raffle-intro {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .raffle__icon {
+        width: 64px;
+        height: 64px;
+        color: var(--green-bright);
+        background: #5cbb122e;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
+      .raffle__title {
+        font-size: clamp(1.5rem, 3.2vw, 2rem);
+        font-weight: 800;
+        color: #f3f6f1;
+        margin: 0;
+        line-height: 1.2;
+      }
+      .raffle__sub {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .badge--demo {
+        display: inline-block;
+        background: #5cbb1229;
+        color: #8be83266;
+        border: 1px solid #8be83266;
+        border-radius: 999px;
+        padding: 0.28rem 0.62rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .raffle__form {
+        gap: 1rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+      }
+      .raffle__submit {
+        justify-self: end;
+        min-width: 180px;
+      }
+      .raffle__rule {
+        color: var(--muted-2);
+        font-size: 0.82rem;
+        line-height: 1.45;
+        margin-top: 1.5rem;
+      }
+      .form-result {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border-radius: 14px;
+        border: 1px solid #8be83261;
+        background: #5cbb121c;
       }
     </style>
   </head>
