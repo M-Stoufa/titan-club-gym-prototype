@@ -598,6 +598,964 @@
           flex: 1;
         }
       }
+
+      /* ============ VISITE — MODERN IMMERSIVE SHOWCASE ============ */
+      .visit-section .section-head {
+        align-items: flex-end;
+      }
+      .visit-head__side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.75rem;
+      }
+      .visit-head__side .section-lead {
+        text-align: right;
+        padding-bottom: 0;
+      }
+      .visit-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.45rem;
+      }
+      .visit-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.42rem 0.82rem;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 232, 50, 0.2);
+        background: rgba(139, 232, 50, 0.06);
+        color: #d3e4c9;
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform 0.2s var(--ease), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      }
+      .visit-stat:hover {
+        transform: translateY(-1px);
+        border-color: rgba(139, 232, 50, 0.5);
+        background: rgba(139, 232, 50, 0.12);
+        color: #ffffff;
+      }
+      .visit-stat .icon-slot {
+        width: 0.95rem;
+        height: 0.95rem;
+        color: var(--green-bright);
+      }
+      .visit-stat__dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green-bright);
+        box-shadow: 0 0 0 4px rgba(139, 232, 50, 0.16);
+        animation: visitPulse 2.2s ease-out infinite;
+      }
+      .visit-stat--live {
+        border-color: rgba(139, 232, 50, 0.36);
+        background: linear-gradient(135deg, rgba(139, 232, 50, 0.18), rgba(139, 232, 50, 0.05));
+        color: #d9f7bd;
+      }
+      @keyframes visitPulse {
+        0% { box-shadow: 0 0 0 0 rgba(139, 232, 50, 0.5); }
+        70% { box-shadow: 0 0 0 7px rgba(139, 232, 50, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(139, 232, 50, 0); }
+      }
+      .visit-section .pano-block,
+      .visit-section .gallery-block,
+      .visit-section .visit-media {
+        scroll-margin-top: calc(var(--header-h) + 18px);
+      }
+
+      /* Panorama 360 */
+      .visit-section .pano-card {
+        position: relative;
+        padding: 10px;
+        border-radius: 26px;
+        border: 1px solid rgba(139, 232, 50, 0.28);
+        background:
+          radial-gradient(circle at 90% 0%, rgba(139, 232, 50, 0.14), transparent 42%),
+          linear-gradient(150deg, rgba(18, 26, 16, 0.94), rgba(7, 11, 7, 0.97));
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.48),
+          0 0 0 1px rgba(139, 232, 50, 0.06),
+          0 0 44px rgba(139, 232, 50, 0.1);
+      }
+      .visit-section .pano__frame {
+        position: relative;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+      .visit-section .pano__frame::before,
+      .visit-section .pano__frame::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .visit-section .pano__frame::before {
+        top: 0;
+        height: 96px;
+        background: linear-gradient(180deg, rgba(3, 6, 3, 0.55), transparent);
+      }
+      .visit-section .pano__frame::after {
+        bottom: 0;
+        height: 110px;
+        background: linear-gradient(0deg, rgba(3, 6, 3, 0.6), transparent);
+      }
+      .visit-section .pano__viewport {
+        height: clamp(240px, 40vw, 430px);
+        background: #040704;
+      }
+      .visit-section .pano__tag {
+        top: 14px;
+        left: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.38rem 0.85rem;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
+        color: var(--green-ink);
+        font-family: var(--font-head);
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        line-height: 1.15;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), 0 0 22px rgba(139, 232, 50, 0.32);
+      }
+      .visit-section .pano__tag::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #06130a;
+        flex: none;
+      }
+      .visit-section .pano__hint {
+        bottom: 16px;
+        padding: 0.42rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(4, 7, 4, 0.68);
+        color: #f2f6ee;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      }
+      .visit-section .pano__arrow {
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(4, 7, 4, 0.66);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .visit-section .pano__arrow .icon-slot {
+        width: 1.15rem;
+        height: 1.15rem;
+        color: inherit;
+      }
+      .visit-section .pano__arrow:hover {
+        background: linear-gradient(135deg, #9cf03f, #6ed41d);
+        color: var(--green-ink);
+        border-color: transparent;
+        box-shadow: 0 0 22px rgba(139, 232, 50, 0.4);
+      }
+      .visit-section .pano__arrow--prev { left: 14px; }
+      .visit-section .pano__arrow--next { right: 14px; }
+      .visit-section .pano__full {
+        top: 14px;
+        right: 14px;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(4, 7, 4, 0.66);
+        color: #fff;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .visit-section .pano__full .icon-slot {
+        width: 1.1rem;
+        height: 1.1rem;
+        color: inherit;
+      }
+      .visit-section .pano__full:hover {
+        background: linear-gradient(135deg, #9cf03f, #6ed41d);
+        color: var(--green-ink);
+        border-color: transparent;
+      }
+      .visit-section .pano__meta {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 0;
+        padding: 0.85rem 0.35rem 0.3rem;
+      }
+      .visit-section .pano__zones {
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.45rem;
+        padding: 2px;
+      }
+      .visit-section .pano__zones::-webkit-scrollbar { display: none; }
+      .visit-section .pano__zones .chip {
+        flex: none;
+        min-height: 36px;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: rgba(255, 255, 255, 0.045);
+        color: #c6d2c0;
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .visit-section .pano__zones .chip:hover {
+        color: #ffffff;
+        border-color: rgba(139, 232, 50, 0.45);
+        background: rgba(139, 232, 50, 0.08);
+      }
+      .visit-section .pano__zones .chip.is-active {
+        background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
+        color: var(--green-ink);
+        border-color: transparent;
+        font-weight: 700;
+        box-shadow: 0 5px 16px rgba(139, 232, 50, 0.28);
+      }
+      .visit-section .pano__pos {
+        flex: none;
+        margin: 0;
+        padding: 0.42rem 0.78rem;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 232, 50, 0.24);
+        background: rgba(139, 232, 50, 0.08);
+        color: #c9eca9;
+        font-family: var(--font-body);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .visit-section .pano-card.is-fullscreen {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 320;
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: #000;
+        box-shadow: none;
+      }
+      .visit-section .pano-card.is-fullscreen .pano__frame {
+        flex: 1;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .visit-section .pano-card.is-fullscreen .pano__viewport {
+        flex: 1;
+        height: 100%;
+        min-height: 0;
+        border-radius: 0;
+      }
+      .visit-section .pano-card.is-fullscreen .pano__meta {
+        margin: 0;
+        padding: 0.7rem calc(14px + env(safe-area-inset-right, 0px)) calc(0.7rem + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: #050805;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+      .visit-section .pano-card.is-fullscreen .pano__zones {
+        flex: none;
+        flex-wrap: nowrap;
+        overflow: visible;
+      }
+      .visit-section .pano-card.is-fullscreen .pano__pos { flex: none; }
+
+      /* Galerie photos — grille moderne */
+      .visit-section .gallery-block {
+        position: relative;
+        margin-top: 1.25rem;
+        padding: clamp(18px, 2.4vw, 28px);
+        border-radius: 26px;
+        border: 1px solid rgba(139, 232, 50, 0.16);
+        background:
+          radial-gradient(circle at 100% 0%, rgba(139, 232, 50, 0.1), transparent 40%),
+          linear-gradient(150deg, rgba(18, 25, 16, 0.88), rgba(8, 12, 8, 0.95));
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.04);
+      }
+      .visit-section .gallery-block::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-image:
+          linear-gradient(rgba(139, 232, 50, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 232, 50, 0.04) 1px, transparent 1px);
+        background-size: 34px 34px;
+        -webkit-mask-image: radial-gradient(circle at 88% 8%, #000, transparent 62%);
+        mask-image: radial-gradient(circle at 88% 8%, #000, transparent 62%);
+        pointer-events: none;
+      }
+      .visit-section .gallery-block > * {
+        position: relative;
+        z-index: 1;
+      }
+      .visit-section .gallery-block .block-head {
+        align-items: center;
+        margin-bottom: 0.85rem;
+      }
+      .visit-panel-title {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        min-width: 0;
+      }
+      .visit-icon {
+        width: 46px;
+        height: 46px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        color: #06210a;
+        background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #4fa90e 100%);
+        box-shadow: 0 0 20px rgba(139, 232, 50, 0.32), inset 0 1px rgba(255, 255, 255, 0.4);
+      }
+      .visit-icon .icon {
+        width: 22px;
+        height: 22px;
+        stroke-width: 2.1;
+      }
+      .visit-section .gallery-block .block-title {
+        font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      }
+      .visit-section .gallery-block .block-note {
+        margin-top: 0.2rem;
+        font-size: 0.84rem;
+      }
+      .visit-count {
+        flex: none;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 232, 50, 0.24);
+        background: rgba(139, 232, 50, 0.08);
+        color: #aebfa5;
+        font-family: var(--font-body);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .visit-count strong {
+        color: var(--green-bright);
+        font-family: var(--font-head);
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        line-height: 1;
+      }
+      .visit-section .gallery-zones {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.45rem;
+        padding: 2px 2px 0.85rem;
+        margin-bottom: 0.15rem;
+      }
+      .visit-section .gallery-zones::-webkit-scrollbar { display: none; }
+      .visit-section .gallery-zones .chip {
+        flex: none;
+        min-height: 36px;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        color: #c3cfbd;
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .visit-section .gallery-zones .chip:hover {
+        color: #fff;
+        border-color: rgba(139, 232, 50, 0.45);
+        background: rgba(139, 232, 50, 0.08);
+      }
+      .visit-section .gallery-zones .chip.is-active {
+        background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
+        color: var(--green-ink);
+        border-color: transparent;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(139, 232, 50, 0.28);
+      }
+      .visit-section .tour {
+        --tour-item-w: auto;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0;
+        overflow: visible;
+        cursor: default;
+        scroll-snap-type: none;
+        overscroll-behavior: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .visit-section .tour.is-dragging {
+        cursor: default;
+        scroll-snap-type: none;
+      }
+      .visit-section .tour-item {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        flex: none;
+        padding: 0;
+        border-radius: 18px;
+        border: 1px solid rgba(139, 232, 50, 0.14);
+        background: #0a0f0a;
+        overflow: hidden;
+        cursor: zoom-in;
+        scroll-snap-align: none;
+        transition: transform 0.3s var(--ease), border-color 0.2s ease, box-shadow 0.3s ease;
+      }
+      .visit-section .tour-item[hidden] { display: none; }
+      .visit-section .tour--collapsed .tour-item:nth-child(n + 9) { display: none; }
+      .visit-section .tour-item::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(3, 6, 3, 0.28) 0%, transparent 28%, transparent 55%, rgba(3, 6, 3, 0.72) 100%);
+        pointer-events: none;
+      }
+      .visit-section .tour-item:hover {
+        transform: translateY(-3px);
+        border-color: rgba(139, 232, 50, 0.55);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 232, 50, 0.14);
+      }
+      .visit-section .tour-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s var(--ease);
+        pointer-events: none;
+      }
+      .visit-section .tour-item:hover img { transform: scale(1.06); }
+      .visit-section .tour-item__tag {
+        z-index: 2;
+        left: 10px;
+        bottom: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(4, 7, 4, 0.68);
+        color: #f3f7ef;
+        font-size: 0.71rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+      }
+      .visit-section .tour-item__tag::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--green-bright);
+        flex: none;
+      }
+      .visit-section .tour-item__zoom {
+        z-index: 2;
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(4, 7, 4, 0.62);
+        color: #fff;
+        opacity: 0.88;
+        transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      }
+      .visit-section .tour-item:hover .tour-item__zoom {
+        opacity: 1;
+        background: linear-gradient(135deg, #9cf03f, #6ed41d);
+        color: var(--green-ink);
+        border-color: transparent;
+      }
+      .visit-section .tour-item__zoom .icon { width: 15px; height: 15px; }
+      .gallery-more {
+        display: flex;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+      .gallery-more[hidden] { display: none; }
+      .gallery-more__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        padding: 0.72rem 1.35rem;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 232, 50, 0.34);
+        background: rgba(139, 232, 50, 0.07);
+        color: #d5f3b8;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      }
+      .gallery-more__btn .icon {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.2;
+      }
+      .gallery-more__btn .icon-slot {
+        width: 1rem;
+        height: 1rem;
+        color: inherit;
+      }
+      .gallery-more__btn:hover {
+        transform: translateY(-1px);
+        border-color: transparent;
+        background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
+        color: var(--green-ink);
+        box-shadow: 0 10px 26px rgba(139, 232, 50, 0.28);
+      }
+
+      /* Visite vidéo + club en images */
+      .visit-section .visit-media {
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.4fr);
+        align-items: stretch;
+        gap: 1.25rem;
+        margin-top: 1.25rem;
+      }
+      .visit-section .video-card,
+      .visit-section .mosaic-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: clamp(18px, 2.2vw, 28px);
+        border-radius: 26px;
+        border: 1px solid rgba(139, 232, 50, 0.16);
+        background:
+          radial-gradient(circle at 100% 0%, rgba(139, 232, 50, 0.12), transparent 42%),
+          linear-gradient(150deg, rgba(20, 28, 18, 0.88), rgba(9, 13, 8, 0.95));
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.04);
+      }
+      .visit-section .video-card::before,
+      .visit-section .mosaic-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-image:
+          linear-gradient(rgba(139, 232, 50, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 232, 50, 0.04) 1px, transparent 1px);
+        background-size: 34px 34px;
+        -webkit-mask-image: radial-gradient(circle at 88% 10%, #000, transparent 64%);
+        mask-image: radial-gradient(circle at 88% 10%, #000, transparent 64%);
+        pointer-events: none;
+      }
+      .visit-section .video-card > *,
+      .visit-section .mosaic-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .visit-section .video-card__head,
+      .visit-section .mosaic-card__head {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-bottom: 0;
+      }
+      .visit-section .video-card__head .block-title,
+      .visit-section .mosaic-card__head .block-title {
+        font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      }
+      .visit-section .video-card__head .block-note,
+      .visit-section .mosaic-card__head .block-note {
+        margin-top: 0.2rem;
+        font-size: 0.84rem;
+      }
+      .visit-section .video-card__frame {
+        position: relative;
+        width: min(100%, 265px);
+        max-width: 265px;
+        aspect-ratio: 9 / 16;
+        margin: 0 auto;
+        border-radius: 20px;
+        border: 1px solid rgba(139, 232, 50, 0.3);
+        background: #000;
+        overflow: hidden;
+        box-shadow:
+          0 18px 40px rgba(0, 0, 0, 0.5),
+          0 0 0 6px rgba(139, 232, 50, 0.04),
+          0 0 36px rgba(139, 232, 50, 0.14);
+      }
+      .visit-section .video-card__frame video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #000;
+      }
+      .visit-section .video-card__tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem;
+      }
+      .mini-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.32rem 0.72rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+        color: #b9c7b2;
+        font-family: var(--font-body);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .visit-section .mosaic {
+        display: grid;
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 12px;
+        flex: 1;
+        min-height: 380px;
+      }
+      .visit-section .mosaic-col {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0;
+        min-width: 0;
+      }
+      .visit-section .mosaic-tile {
+        position: relative;
+        flex: 1 1 0;
+        display: block;
+        width: 100%;
+        min-height: 0;
+        padding: 0;
+        border-radius: 16px;
+        border: 1px solid rgba(139, 232, 50, 0.16);
+        background: #0a0f0a;
+        overflow: hidden;
+        cursor: zoom-in;
+        transition: transform 0.3s var(--ease), border-color 0.2s ease, box-shadow 0.3s ease;
+      }
+      .visit-section .mosaic-tile:hover {
+        transform: translateY(-3px);
+        border-color: rgba(139, 232, 50, 0.5);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+      }
+      .visit-section .mosaic-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s var(--ease);
+        pointer-events: none;
+      }
+      .visit-section .mosaic-tile:hover img { transform: scale(1.05); }
+      .visit-section .mosaic-tile__caption {
+        padding: 2rem 0.85rem 0.75rem;
+        background: linear-gradient(180deg, transparent, rgba(3, 6, 3, 0.9));
+      }
+      .visit-section .mosaic-tile__caption strong {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+      }
+      .visit-section .mosaic-tile__caption span {
+        font-size: 0.72rem;
+        color: #c9d6c3;
+      }
+
+      @media (max-width: 980px) {
+        .visit-section .visit-media {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .visit-section .mosaic {
+          min-height: 400px;
+        }
+      }
+      @media (max-width: 900px) {
+        .visit-section .tour {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .visit-section .tour--collapsed .tour-item:nth-child(n + 7) {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        .visit-section .section-head {
+          align-items: flex-start;
+        }
+        .visit-head__side {
+          align-items: flex-start;
+          gap: 0.65rem;
+        }
+        .visit-head__side .section-lead {
+          text-align: left;
+        }
+        .visit-stats {
+          justify-content: flex-start;
+          gap: 0.35rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .visit-stat {
+          gap: 0.32rem;
+          padding: 0.36rem 0.6rem;
+          font-size: 0.66rem;
+          letter-spacing: 0.055em;
+        }
+        .visit-stat .icon-slot {
+          width: 0.82rem;
+          height: 0.82rem;
+        }
+        .visit-stat__dot {
+          width: 6px;
+          height: 6px;
+        }
+        .visit-section .pano-card {
+          padding: 8px;
+          border-radius: 20px;
+        }
+        .visit-section .pano__frame {
+          border-radius: 14px;
+        }
+        .visit-section .pano__viewport {
+          height: clamp(210px, 56vw, 300px);
+        }
+        .visit-section .pano__tag {
+          top: 10px;
+          left: 10px;
+          padding: 0.32rem 0.72rem;
+          font-size: 0.84rem;
+        }
+        .visit-section .pano__full {
+          top: 10px;
+          right: 10px;
+          width: 38px;
+          height: 38px;
+          border-radius: 12px;
+        }
+        .visit-section .pano__arrow {
+          width: 38px;
+          height: 38px;
+        }
+        .visit-section .pano__arrow--prev { left: 10px; }
+        .visit-section .pano__arrow--next { right: 10px; }
+        .visit-section .pano__hint {
+          bottom: 10px;
+          padding: 0.34rem 0.75rem;
+          font-size: 0.7rem;
+        }
+        .visit-section .pano__meta {
+          gap: 0.45rem;
+          padding: 0.65rem 0.15rem 0.2rem;
+        }
+        .visit-section .pano__zones .chip {
+          min-height: 32px;
+          padding: 0.32rem 0.7rem;
+          font-size: 0.76rem;
+        }
+        .visit-section .pano__pos {
+          padding: 0.34rem 0.58rem;
+          font-size: 0.68rem;
+        }
+        .visit-section .gallery-block {
+          padding: 1rem;
+          border-radius: 20px;
+        }
+        .visit-section .gallery-block .block-head {
+          gap: 0.6rem;
+        }
+        .visit-panel-title {
+          gap: 0.65rem;
+        }
+        .visit-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 12px;
+        }
+        .visit-icon .icon {
+          width: 19px;
+          height: 19px;
+        }
+        .visit-section .gallery-block .block-note {
+          font-size: 0.76rem;
+        }
+        .visit-count {
+          padding: 0.35rem 0.65rem;
+          font-size: 0.64rem;
+        }
+        .visit-count strong {
+          font-size: 1.05rem;
+        }
+        .visit-section .gallery-zones .chip {
+          min-height: 32px;
+          padding: 0.32rem 0.72rem;
+          font-size: 0.76rem;
+        }
+        .visit-section .tour {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        .visit-section .tour-item {
+          border-radius: 14px;
+        }
+        .visit-section .tour-item__tag {
+          left: 7px;
+          bottom: 7px;
+          padding: 0.24rem 0.5rem;
+          font-size: 0.63rem;
+        }
+        .visit-section .tour-item__zoom {
+          top: 7px;
+          right: 7px;
+          width: 27px;
+          height: 27px;
+        }
+        .visit-section .tour-item__zoom .icon {
+          width: 13px;
+          height: 13px;
+        }
+        .visit-section .video-card,
+        .visit-section .mosaic-card {
+          padding: 1rem;
+          border-radius: 20px;
+          gap: 0.9rem;
+        }
+        .visit-section .video-card__frame {
+          width: min(100%, 230px);
+          max-width: 230px;
+          border-radius: 16px;
+        }
+        .visit-section .mosaic {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: none;
+          grid-auto-rows: auto;
+          min-height: 0;
+          flex: none;
+          gap: 9px;
+        }
+        .visit-section .mosaic-col {
+          display: contents;
+        }
+        .visit-section .mosaic-tile {
+          flex: none;
+          width: 100%;
+          height: auto;
+          min-height: 0;
+          aspect-ratio: 4 / 3;
+          border-radius: 13px;
+        }
+        .visit-section .mosaic-tile--tall {
+          grid-column: 1 / -1;
+          aspect-ratio: 8 / 7;
+        }
+        .visit-section .mosaic-tile--tall img {
+          object-position: center bottom;
+        }
+        .visit-section .mosaic-tile__caption {
+          padding: 1.4rem 0.55rem 0.55rem;
+        }
+        .visit-section .mosaic-tile--wide .mosaic-tile__caption {
+          padding: 1.1rem 0.55rem 0.45rem;
+        }
+        .visit-section .mosaic-tile--wide .mosaic-tile__caption strong {
+          font-size: 0.78rem;
+        }
+        .visit-section .mosaic-tile--wide .mosaic-tile__caption span {
+          display: none;
+        }
+        .visit-section .mosaic-tile--tall .mosaic-tile__caption strong {
+          font-size: 0.95rem;
+        }
+        .visit-section .mosaic-tile__caption span {
+          font-size: 0.68rem;
+          line-height: 1.3;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .visit-stat,
+        .visit-section .tour-item,
+        .visit-section .tour-item img,
+        .visit-section .tour-item__zoom,
+        .visit-section .mosaic-tile,
+        .visit-section .mosaic-tile img,
+        .gallery-more__btn {
+          transition: none !important;
+        }
+        .visit-stat:hover,
+        .visit-section .tour-item:hover,
+        .visit-section .tour-item:hover img,
+        .visit-section .mosaic-tile:hover,
+        .visit-section .mosaic-tile:hover img,
+        .gallery-more__btn:hover {
+          transform: none !important;
+        }
+        .visit-stat__dot {
+          animation: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -925,18 +1883,31 @@
       </section>
 
       <!-- ============ VISITE ============ -->
-      <section class="section section--alt" id="visite" aria-labelledby="visite-title">
+      <section class="section section--alt visit-section" id="visite" aria-labelledby="visite-title">
         <div class="container">
           <header class="section-head">
             <div class="section-head__main">
               <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Visite</p>
               <h2 class="section-title" id="visite-title">Visite <span class="accent">de la salle</span></h2>
             </div>
-            <p class="section-lead">Comme si tu y étais</p>
+            <div class="visit-head__side">
+              <p class="section-lead">Comme si tu y étais</p>
+              <nav class="visit-stats" aria-label="Accès rapide à la visite">
+                <a class="visit-stat visit-stat--live" href="#visite-pano">
+                  <span class="visit-stat__dot" aria-hidden="true"></span>Panorama 360°
+                </a>
+                <a class="visit-stat" href="#visite-galerie">
+                  <span class="icon-slot" data-icon="expand" aria-hidden="true"></span>17 photos
+                </a>
+                <a class="visit-stat" href="#visite-video">
+                  <span class="icon-slot" data-icon="play" aria-hidden="true"></span>Vidéo
+                </a>
+              </nav>
+            </div>
           </header>
 
           <!-- Panorama 360 -->
-          <div class="pano-block">
+          <div class="pano-block" id="visite-pano">
             <div class="pano-card" id="panoCard">
               <div class="pano__frame">
                 <div
@@ -974,32 +1945,45 @@
           </div>
 
           <!-- Galerie photos -->
-          <div class="gallery-block">
+          <div class="gallery-block" id="visite-galerie">
             <div class="block-head">
-              <div>
-                <h3 class="block-title">Galerie photos</h3>
-                <p class="block-note" id="tourPos">1 / 17 · Entrée</p>
+              <div class="visit-panel-title">
+                <span class="visit-icon" data-icon="expand" aria-hidden="true"></span>
+                <div>
+                  <h3 class="block-title">Galerie photos</h3>
+                  <p class="block-note">Touche une photo pour l’agrandir</p>
+                </div>
               </div>
-              <div class="gallery-controls">
-                <button class="round-btn" type="button" id="tourPrev" aria-label="Photo précédente">
-                  <span class="icon-slot" data-icon="chevronLeft" aria-hidden="true"></span>
-                </button>
-                <button class="round-btn" type="button" id="tourNext" aria-label="Photo suivante">
-                  <span class="icon-slot" data-icon="chevronRight" aria-hidden="true"></span>
-                </button>
-              </div>
+              <span class="visit-count" aria-live="polite">
+                <strong id="visitPhotoCount">17</strong>
+                <span id="visitPhotoWord">photos</span>
+              </span>
             </div>
             <div class="gallery-zones" id="zones" role="group" aria-label="Zones de la galerie photos"></div>
-            <div class="tour" id="tour" tabindex="0" role="region" aria-label="Galerie photos de la salle — glisse pour parcourir"></div>
-            <p class="block-hint">Touche les flèches ou glisse les photos. Touche une photo pour l’agrandir.</p>
+            <div
+              class="tour tour--collapsed"
+              id="tour"
+              tabindex="0"
+              role="region"
+              aria-label="Galerie photos de la salle — sélectionne une photo pour l’agrandir"
+            ></div>
+            <div class="gallery-more" id="galleryMore">
+              <button class="gallery-more__btn" type="button" id="tourMore" aria-expanded="false" aria-controls="tour">
+                <span class="icon-slot" data-icon="expand" aria-hidden="true"></span>
+                <span id="tourMoreLabel">Voir toutes les photos (17)</span>
+              </button>
+            </div>
           </div>
 
           <!-- Vidéo + photos originales -->
-          <div class="visit-media">
+          <div class="visit-media" id="visite-video">
             <div class="video-card">
               <div class="video-card__head">
-                <h3 class="block-title">Visite en vidéo</h3>
-                <p class="block-note">La salle en mouvement</p>
+                <span class="visit-icon" data-icon="play" aria-hidden="true"></span>
+                <div>
+                  <h3 class="block-title">Visite en vidéo</h3>
+                  <p class="block-note">La salle en mouvement</p>
+                </div>
               </div>
               <div class="video-card__frame">
                 <video
@@ -1017,12 +2001,20 @@
                   Ton navigateur ne prend pas en charge la lecture vidéo.
                 </video>
               </div>
+              <div class="video-card__tags">
+                <span class="mini-tag">Musculation</span>
+                <span class="mini-tag">Cardio</span>
+                <span class="mini-tag">Cours &amp; boxe</span>
+              </div>
             </div>
 
             <div class="mosaic-card">
               <div class="mosaic-card__head">
-                <h3 class="block-title">Le club en images</h3>
-                <p class="block-note">Photos originales fournies par le club</p>
+                <span class="visit-icon" data-icon="sparkles" aria-hidden="true"></span>
+                <div>
+                  <h3 class="block-title">Le club en images</h3>
+                  <p class="block-note">Photos originales fournies par le club</p>
+                </div>
               </div>
               <div class="mosaic" id="clubMosaic"></div>
             </div>
@@ -1517,6 +2509,72 @@
         les programmes et les formulaires. Aucune donnée n’est envoyée.
       </div>
     </noscript>
+
+    <script>
+      (function () {
+        function initVisitGallery() {
+          var tour = document.getElementById('tour');
+          var zones = document.getElementById('zones');
+          var moreWrap = document.getElementById('galleryMore');
+          var moreBtn = document.getElementById('tourMore');
+          var moreLabel = document.getElementById('tourMoreLabel');
+          var countEl = document.getElementById('visitPhotoCount');
+          var wordEl = document.getElementById('visitPhotoWord');
+          if (!tour || !zones) return;
+
+          var total = tour.querySelectorAll('.tour-item').length;
+          var expanded = false;
+
+          function activeFilter() {
+            var chip = zones.querySelector('.chip--filter.is-active');
+            return chip ? chip.dataset.zone : 'Toutes';
+          }
+
+          function sync() {
+            var filter = activeFilter();
+            var isAll = filter === 'Toutes';
+            var collapsed = isAll && !expanded;
+            tour.classList.toggle('tour--collapsed', collapsed);
+            if (moreWrap) moreWrap.hidden = !isAll;
+            if (moreBtn) moreBtn.setAttribute('aria-expanded', String(expanded));
+            if (moreLabel) {
+              moreLabel.textContent = expanded ? 'Réduire la galerie' : 'Voir toutes les photos (' + total + ')';
+            }
+            if (countEl) {
+              var count = total;
+              if (!isAll) {
+                count = Array.prototype.filter.call(tour.querySelectorAll('.tour-item'), function (el) {
+                  return !el.hidden;
+                }).length;
+              }
+              countEl.textContent = String(count);
+              if (wordEl) wordEl.textContent = count > 1 ? 'photos' : 'photo';
+            }
+          }
+
+          if (moreBtn) {
+            moreBtn.addEventListener('click', function () {
+              expanded = !expanded;
+              sync();
+              if (!expanded) {
+                var gallery = document.getElementById('visite-galerie');
+                if (gallery) gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            });
+          }
+
+          zones.addEventListener('click', sync);
+
+          sync();
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initVisitGallery);
+        } else {
+          initVisitGallery();
+        }
+      })();
+    </script>
 
   </body>
 </html>
