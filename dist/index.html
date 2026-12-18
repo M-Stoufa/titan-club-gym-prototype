@@ -380,6 +380,224 @@
           letter-spacing: 0.03em;
         }
       }
+
+      /* ============ ACTUALITÉS — MODERN NEWS CARD ============ */
+      .section--news .news-grid {
+        align-items: stretch;
+        gap: 1.25rem;
+      }
+      .section--news .news-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+        padding: clamp(22px, 2.8vw, 34px);
+        border-radius: 24px;
+        border: 1px solid rgba(139, 232, 50, 0.18);
+        background:
+          radial-gradient(circle at 100% 0%, rgba(139, 232, 50, 0.14), transparent 42%),
+          linear-gradient(150deg, rgba(20, 28, 18, 0.92), rgba(9, 13, 8, 0.96));
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.04);
+      }
+      .section--news .news-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(139, 232, 50, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 232, 50, 0.045) 1px, transparent 1px);
+        background-size: 34px 34px;
+        -webkit-mask-image: radial-gradient(circle at 85% 15%, #000, transparent 68%);
+        mask-image: radial-gradient(circle at 85% 15%, #000, transparent 68%);
+        pointer-events: none;
+      }
+      .section--news .news-card::after {
+        content: '';
+        position: absolute;
+        top: -90px;
+        right: -80px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(139, 232, 50, 0.18), transparent 65%);
+        pointer-events: none;
+      }
+      .section--news .news-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .section--news .news-card__head {
+        align-items: center;
+        gap: 1rem;
+      }
+      .section--news .news-card__icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        border: none;
+        color: #06210a;
+        background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #4fa90e 100%);
+        box-shadow:
+          0 0 20px rgba(139, 232, 50, 0.35),
+          inset 0 1px rgba(255, 255, 255, 0.4);
+      }
+      .section--news .news-card__icon .icon {
+        width: 26px;
+        height: 26px;
+      }
+      .section--news .news-card__eyebrow {
+        margin-bottom: 0.35rem;
+      }
+      .section--news .news-card__title {
+        text-wrap: balance;
+      }
+      .section--news .news-card__text {
+        margin: 0;
+        max-width: 68ch;
+        line-height: 1.55;
+      }
+
+      .news-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.9rem;
+        border-radius: 16px;
+        border: 1px solid rgba(139, 232, 50, 0.16);
+        background: linear-gradient(160deg, rgba(139, 232, 50, 0.07), rgba(7, 11, 7, 0.55));
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+      }
+      .news-feed__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-family: var(--font-body);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .news-feed__status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #cfe4c0;
+      }
+      .news-feed__dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #8be832;
+        flex: none;
+        animation: newsPulse 2.2s ease-out infinite;
+      }
+      @keyframes newsPulse {
+        0% { box-shadow: 0 0 0 0 rgba(139, 232, 50, 0.55); }
+        70% { box-shadow: 0 0 0 8px rgba(139, 232, 50, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(139, 232, 50, 0); }
+      }
+      .news-feed__tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.22rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 232, 50, 0.28);
+        background: rgba(139, 232, 50, 0.1);
+        color: #8be832;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+      }
+      .news-feed__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+      }
+      .news-feed__tile {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+        padding: 0.75rem 0.8rem;
+        border-radius: 12px;
+        border: 1px solid rgba(139, 232, 50, 0.12);
+        background: rgba(6, 10, 6, 0.55);
+        transition: transform 0.2s var(--ease), border-color 0.2s ease, background-color 0.2s ease;
+      }
+      .news-feed__tile:hover {
+        transform: translateY(-2px);
+        border-color: rgba(139, 232, 50, 0.35);
+        background: rgba(12, 18, 11, 0.75);
+      }
+      .news-feed__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        color: #9cf03f;
+        background: rgba(139, 232, 50, 0.12);
+        border: 1px solid rgba(139, 232, 50, 0.2);
+        flex: none;
+      }
+      .news-feed__icon .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .news-feed__tile-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+      }
+      .news-feed__tile strong {
+        color: #f1f6ee;
+        font-family: var(--font-head);
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        text-transform: uppercase;
+      }
+      .news-feed__tile-body span {
+        color: #96a590;
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+      .section--news .news-card__actions {
+        padding-top: 0.2rem;
+      }
+      .section--news .news-photo {
+        border-radius: 24px;
+        border: 1px solid rgba(139, 232, 50, 0.16);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+      }
+      @media (max-width: 600px) {
+        .section--news .news-card {
+          padding: 1.15rem;
+          border-radius: 20px;
+          gap: 1rem;
+        }
+        .news-feed {
+          padding: 0.75rem;
+        }
+        .news-feed__grid {
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+        }
+        .news-feed__tile {
+          flex-direction: row;
+          align-items: center;
+          gap: 0.65rem;
+          padding: 0.6rem 0.7rem;
+        }
+        .news-feed__tile-body {
+          flex: 1;
+        }
+      }
     </style>
   </head>
   <body>
@@ -650,6 +868,38 @@
                 maquette de démonstration, le flux d’actualités n’est pas connecté : rien n’est
                 inventé ni affiché à la place des vraies nouvelles.
               </p>
+              <div class="news-feed">
+                <div class="news-feed__top">
+                  <span class="news-feed__status">
+                    <span class="news-feed__dot" aria-hidden="true"></span>
+                    Flux du club
+                  </span>
+                  <span class="news-feed__tag">Non connecté</span>
+                </div>
+                <div class="news-feed__grid">
+                  <div class="news-feed__tile">
+                    <span class="news-feed__icon" data-icon="megaphone" aria-hidden="true"></span>
+                    <div class="news-feed__tile-body">
+                      <strong>Nouveautés</strong>
+                      <span>Annonces &amp; infos du club</span>
+                    </div>
+                  </div>
+                  <div class="news-feed__tile">
+                    <span class="news-feed__icon" data-icon="gift" aria-hidden="true"></span>
+                    <div class="news-feed__tile-body">
+                      <strong>Promos</strong>
+                      <span>Offres pour les membres</span>
+                    </div>
+                  </div>
+                  <div class="news-feed__tile">
+                    <span class="news-feed__icon" data-icon="calendar" aria-hidden="true"></span>
+                    <div class="news-feed__tile-body">
+                      <strong>Événements</strong>
+                      <span>Dates &amp; temps forts</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div class="news-card__actions">
                 <span class="badge badge--demo">Démonstration</span>
                 <a class="btn btn--ghost btn--sm" data-wa="je souhaite avoir les actualités du club." href="#" target="_blank" rel="noopener">
