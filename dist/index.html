@@ -1036,6 +1036,7 @@
         line-height: 1;
       }
       .visit-section .gallery-zones {
+        counter-reset: galleryzone;
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: none;
@@ -1046,20 +1047,42 @@
       }
       .visit-section .gallery-zones::-webkit-scrollbar { display: none; }
       .visit-section .gallery-zones .chip {
-        flex: none;
-        min-height: 36px;
-        padding: 0.4rem 0.9rem;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        position: relative;
+        flex: 1 1 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.42rem;
+        min-height: 42px;
+        padding: 0.45rem 0.85rem;
+        border-radius: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
         background: rgba(255, 255, 255, 0.04);
-        color: #c3cfbd;
-        font-family: var(--font-body);
-        font-size: 0.82rem;
-        font-weight: 600;
+        color: #d5dfcf;
+        font-family: var(--font-head);
+        font-size: 0.96rem;
+        font-style: italic;
+        font-weight: 800;
+        letter-spacing: 0.065em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       }
+      .visit-section .gallery-zones .chip::before {
+        counter-increment: galleryzone;
+        content: counter(galleryzone, decimal-leading-zero);
+        font-family: var(--font-body);
+        font-size: 0.64rem;
+        font-style: normal;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--green-bright);
+        opacity: 0.85;
+        font-variant-numeric: tabular-nums;
+      }
       .visit-section .gallery-zones .chip:hover {
-        color: #fff;
+        color: #ffffff;
         border-color: rgba(139, 232, 50, 0.45);
         background: rgba(139, 232, 50, 0.08);
       }
@@ -1067,8 +1090,15 @@
         background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
         color: var(--green-ink);
         border-color: transparent;
-        font-weight: 700;
         box-shadow: 0 6px 18px rgba(139, 232, 50, 0.28);
+      }
+      .visit-section .gallery-zones .chip.is-active::before {
+        color: rgba(6, 19, 10, 0.72);
+        opacity: 1;
+      }
+      .visit-section .gallery-zones .chip:focus-visible {
+        outline: 2px solid var(--green-bright);
+        outline-offset: 2px;
       }
       .visit-section .tour {
         --tour-item-w: auto;
