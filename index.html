@@ -732,6 +732,7 @@
         font-weight: 800;
         letter-spacing: 0.09em;
         line-height: 1.15;
+        white-space: nowrap;
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), 0 0 22px rgba(139, 232, 50, 0.32);
       }
       .visit-section .pano__tag::before {
@@ -800,34 +801,54 @@
       .visit-section .pano__meta {
         display: flex;
         align-items: center;
-        gap: 0.65rem;
         margin: 0;
-        padding: 0.85rem 0.35rem 0.3rem;
+        padding: 0.8rem 0.15rem 0.25rem;
       }
       .visit-section .pano__zones {
-        flex: 1;
+        flex: 1 1 auto;
         min-width: 0;
+        display: flex;
         flex-wrap: nowrap;
         justify-content: flex-start;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
+        align-items: center;
         gap: 0.45rem;
+        counter-reset: panozone;
         padding: 2px;
       }
-      .visit-section .pano__zones::-webkit-scrollbar { display: none; }
       .visit-section .pano__zones .chip {
-        flex: none;
-        min-height: 36px;
-        padding: 0.4rem 0.85rem;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.13);
-        background: rgba(255, 255, 255, 0.045);
-        color: #c6d2c0;
-        font-family: var(--font-body);
-        font-size: 0.82rem;
-        font-weight: 600;
+        position: relative;
+        flex: 1 1 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.42rem;
+        min-height: 42px;
+        padding: 0.45rem 0.85rem;
+        border-radius: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        background: rgba(255, 255, 255, 0.04);
+        color: #d5dfcf;
+        font-family: var(--font-head);
+        font-size: 0.96rem;
+        font-style: italic;
+        font-weight: 800;
+        letter-spacing: 0.065em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .visit-section .pano__zones .chip::before {
+        counter-increment: panozone;
+        content: counter(panozone, decimal-leading-zero);
+        font-family: var(--font-body);
+        font-size: 0.64rem;
+        font-style: normal;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--green-bright);
+        opacity: 0.85;
+        font-variant-numeric: tabular-nums;
       }
       .visit-section .pano__zones .chip:hover {
         color: #ffffff;
@@ -838,23 +859,54 @@
         background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
         color: var(--green-ink);
         border-color: transparent;
-        font-weight: 700;
-        box-shadow: 0 5px 16px rgba(139, 232, 50, 0.28);
+        box-shadow: 0 6px 18px rgba(139, 232, 50, 0.28);
+      }
+      .visit-section .pano__zones .chip.is-active::before {
+        color: rgba(6, 19, 10, 0.72);
+        opacity: 1;
+      }
+      .visit-section .pano__zones .chip:focus-visible {
+        outline: 2px solid var(--green-bright);
+        outline-offset: 2px;
       }
       .visit-section .pano__pos {
-        flex: none;
+        position: absolute;
+        top: 14px;
+        right: 70px;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 74px;
+        height: 44px;
         margin: 0;
-        padding: 0.42rem 0.78rem;
-        border-radius: 999px;
-        border: 1px solid rgba(139, 232, 50, 0.24);
-        background: rgba(139, 232, 50, 0.08);
-        color: #c9eca9;
+        padding: 0 0.85rem;
+        border-radius: 14px;
+        border: 1px solid rgba(139, 232, 50, 0.32);
+        background: rgba(4, 7, 4, 0.68);
+        color: #dbf6c2;
         font-family: var(--font-body);
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 0.03em;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
+        pointer-events: none;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      }
+      @media (max-width: 1200px) {
+        .visit-section .pano__zones {
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          gap: 0.4rem;
+        }
+        .visit-section .pano__zones::-webkit-scrollbar { display: none; }
+        .visit-section .pano__zones .chip {
+          flex: 0 0 auto;
+        }
       }
       .visit-section .pano-card.is-fullscreen {
         position: fixed;
@@ -892,15 +944,8 @@
         padding: 0.7rem calc(14px + env(safe-area-inset-right, 0px)) calc(0.7rem + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
         border-top: 1px solid rgba(255, 255, 255, 0.1);
         background: #050805;
-        flex-wrap: nowrap;
-        overflow-x: auto;
+        overflow: hidden;
       }
-      .visit-section .pano-card.is-fullscreen .pano__zones {
-        flex: none;
-        flex-wrap: nowrap;
-        overflow: visible;
-      }
-      .visit-section .pano-card.is-fullscreen .pano__pos { flex: none; }
 
       /* Galerie photos — grille moderne */
       .visit-section .gallery-block {
@@ -991,6 +1036,7 @@
         line-height: 1;
       }
       .visit-section .gallery-zones {
+        counter-reset: galleryzone;
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: none;
@@ -1001,20 +1047,42 @@
       }
       .visit-section .gallery-zones::-webkit-scrollbar { display: none; }
       .visit-section .gallery-zones .chip {
-        flex: none;
-        min-height: 36px;
-        padding: 0.4rem 0.9rem;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        position: relative;
+        flex: 1 1 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.42rem;
+        min-height: 42px;
+        padding: 0.45rem 0.85rem;
+        border-radius: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
         background: rgba(255, 255, 255, 0.04);
-        color: #c3cfbd;
-        font-family: var(--font-body);
-        font-size: 0.82rem;
-        font-weight: 600;
+        color: #d5dfcf;
+        font-family: var(--font-head);
+        font-size: 0.96rem;
+        font-style: italic;
+        font-weight: 800;
+        letter-spacing: 0.065em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       }
+      .visit-section .gallery-zones .chip::before {
+        counter-increment: galleryzone;
+        content: counter(galleryzone, decimal-leading-zero);
+        font-family: var(--font-body);
+        font-size: 0.64rem;
+        font-style: normal;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--green-bright);
+        opacity: 0.85;
+        font-variant-numeric: tabular-nums;
+      }
       .visit-section .gallery-zones .chip:hover {
-        color: #fff;
+        color: #ffffff;
         border-color: rgba(139, 232, 50, 0.45);
         background: rgba(139, 232, 50, 0.08);
       }
@@ -1022,8 +1090,15 @@
         background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
         color: var(--green-ink);
         border-color: transparent;
-        font-weight: 700;
         box-shadow: 0 6px 18px rgba(139, 232, 50, 0.28);
+      }
+      .visit-section .gallery-zones .chip.is-active::before {
+        color: rgba(6, 19, 10, 0.72);
+        opacity: 1;
+      }
+      .visit-section .gallery-zones .chip:focus-visible {
+        outline: 2px solid var(--green-bright);
+        outline-offset: 2px;
       }
       .visit-section .tour {
         --tour-item-w: auto;
@@ -1407,17 +1482,29 @@
           font-size: 0.7rem;
         }
         .visit-section .pano__meta {
-          gap: 0.45rem;
-          padding: 0.65rem 0.15rem 0.2rem;
+          padding: 0.65rem 0.1rem 0.1rem;
+        }
+        .visit-section .pano__zones {
+          gap: 0.35rem;
         }
         .visit-section .pano__zones .chip {
-          min-height: 32px;
-          padding: 0.32rem 0.7rem;
-          font-size: 0.76rem;
+          min-height: 36px;
+          padding: 0.36rem 0.7rem;
+          border-radius: 11px;
+          gap: 0.32rem;
+          font-size: 0.86rem;
+        }
+        .visit-section .pano__zones .chip::before {
+          font-size: 0.58rem;
         }
         .visit-section .pano__pos {
-          padding: 0.34rem 0.58rem;
-          font-size: 0.68rem;
+          top: 10px;
+          right: 58px;
+          min-width: 62px;
+          height: 38px;
+          padding: 0 0.55rem;
+          border-radius: 12px;
+          font-size: 0.72rem;
         }
         .visit-section .gallery-block {
           padding: 1rem;
@@ -1532,6 +1619,20 @@
         .visit-section .mosaic-tile__caption span {
           font-size: 0.68rem;
           line-height: 1.3;
+        }
+      }
+      @media (max-width: 380px) {
+        .visit-section .pano__tag {
+          gap: 0.35rem;
+          padding: 0.28rem 0.58rem;
+          font-size: 0.72rem;
+          letter-spacing: 0.07em;
+        }
+        .visit-section .pano__pos {
+          right: 56px;
+          min-width: 58px;
+          padding: 0 0.45rem;
+          font-size: 0.68rem;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1920,6 +2021,7 @@
                   <img class="pano__img" id="panoImg" alt="" draggable="false" decoding="async" />
                 </div>
                 <span class="pano__tag" id="panoTag">Panorama</span>
+                <p class="pano__pos" id="panoPos" aria-live="polite" aria-label="1 / 15 · Extérieur">1 / 15</p>
                 <span class="pano__hint" id="panoHint">⇆ Glisse pour regarder autour</span>
                 <button class="pano__arrow pano__arrow--prev" type="button" id="panoPrev" aria-label="Panorama précédent">
                   <span class="icon-slot" data-icon="chevronLeft" aria-hidden="true"></span>
@@ -1939,7 +2041,6 @@
               </div>
               <div class="pano__meta">
                 <div class="pano__zones" id="panoZones" role="group" aria-label="Zones du panorama"></div>
-                <p class="pano__pos" id="panoPos" aria-live="polite">1 / 15 · Extérieur</p>
               </div>
             </div>
           </div>
@@ -2568,10 +2669,67 @@
           sync();
         }
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initVisitGallery);
-        } else {
+        function initPanoramaMeta() {
+          var panoPos = document.getElementById('panoPos');
+          var panoZones = document.getElementById('panoZones');
+          if (!panoPos) return;
+
+          var lastRendered = '';
+          var reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          function centerActiveChip(smooth) {
+            if (!panoZones) return;
+            var chip = panoZones.querySelector('.chip.is-active');
+            if (!chip) return;
+            var max = panoZones.scrollWidth - panoZones.clientWidth;
+            if (max <= 4) return;
+            var chipRect = chip.getBoundingClientRect();
+            var zoneRect = panoZones.getBoundingClientRect();
+            var target = panoZones.scrollLeft + (chipRect.left - zoneRect.left) - (zoneRect.width - chipRect.width) / 2;
+            target = Math.max(0, Math.min(max, target));
+            if (Math.abs(panoZones.scrollLeft - target) < 2) return;
+            if (panoZones.scrollTo) {
+              panoZones.scrollTo({ left: target, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+            } else {
+              panoZones.scrollLeft = target;
+            }
+          }
+
+          function formatPosition() {
+            var raw = panoPos.textContent;
+            if (raw === lastRendered) return;
+            var match = raw.match(/^(\d+\s*\/\s*\d+)/);
+            if (!match) return;
+            var compact = match[1];
+            panoPos.setAttribute('aria-label', raw);
+            lastRendered = compact;
+            panoPos.textContent = compact;
+            centerActiveChip(true);
+          }
+
+          if (typeof MutationObserver === 'function') {
+            new MutationObserver(formatPosition).observe(panoPos, {
+              childList: true,
+              characterData: true,
+              subtree: true
+            });
+          }
+
+          formatPosition();
+          window.addEventListener('resize', function () {
+            centerActiveChip(false);
+          });
+        }
+
+        function initVisit() {
           initVisitGallery();
+          initPanoramaMeta();
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initVisit);
+        } else {
+          initVisit();
         }
       })();
     </script>
