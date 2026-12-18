@@ -36,228 +36,6 @@
         height: 56px;
         border: none;
       }
-      .form-result {
-        margin-top: 1.5rem;
-        padding: 1rem;
-        border-radius: 14px;
-        border: 1px solid #8be83261;
-        background: #5cbb121c;
-      }
-      /* ============ SPLIT-LAYOUT RAFFLE SECTION ============ */
-      .raffle-section {
-        position: relative;
-        overflow: hidden;
-        margin-bottom: 3rem;
-      }
-      .raffle-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: radial-gradient(circle at 50% 50%, rgba(139,232,50,0.12), transparent 60%);
-        pointer-events: none;
-      }
-      .raffle-section .raffle {
-        background: linear-gradient(135deg, #0b0f0b 0%, #070907 100%);
-        border: 2px solid var(--green-bright);
-        border-radius: var(--radius-lg);
-        box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 1px rgba(139,232,50,0.15);
-        position: relative;
-        overflow: hidden;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0;
-        min-height: 520px;
-      }
-      .raffle-section .raffle::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 40%;
-        height: 100%;
-        background: linear-gradient(to left, rgba(139,232,50,0.08), transparent);
-        pointer-events: none;
-      }
-      .raffle__body {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-      }
-      .raffle__content {
-        padding: clamp(2rem, 4vw, 3rem);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 1.5rem;
-      }
-      .raffle__badges {
-        display: flex;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-      }
-      .badge--exclusive {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        background: rgba(139,232,50,0.12);
-        color: #8be832;
-        border: 1px solid rgba(139,232,50,0.3);
-        border-radius: 999px;
-        padding: 0.3rem 0.75rem;
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-      .badge--exclusive::before {
-        content: '★';
-        font-size: 0.6rem;
-      }
-      .raffle__title {
-        font-size: clamp(2rem, 5vw, 2.75rem);
-        font-weight: 900;
-        color: #ffffff;
-        margin: 0;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-      }
-      .raffle__sub {
-        color: var(--muted);
-        font-size: 0.95rem;
-        line-height: 1.5;
-        margin: 0;
-      }
-      .raffle__gift {
-        font-size: clamp(2.5rem, 8vw, 4rem);
-        line-height: 1;
-        margin: 1rem 0 0.5rem;
-        filter: drop-shadow(0 0 15px rgba(139,232,50,0.3));
-      }
-      .raffle__fineprint {
-        color: var(--muted-2);
-        font-size: 0.8rem;
-        line-height: 1.5;
-        margin: 0;
-        max-width: 85%;
-      }
-      .raffle__card {
-        background: rgba(11,15,11,0.6);
-        border: 1px solid rgba(139,232,50,0.2);
-        border-radius: var(--radius-lg);
-        padding: clamp(1.5rem, 3vw, 2.5rem);
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-        box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
-        backdrop-filter: blur(10px);
-      }
-      .card__header {
-        color: #8be832;
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        margin: 0;
-        padding-left: 0.75rem;
-        border-left: 3px solid var(--green-bright);
-      }
-      .raffle__form {
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-      }
-      .raffle__form .field {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        margin: 0;
-      }
-      .raffle__form label {
-        color: var(--green-bright);
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      .raffle__form input {
-        border-radius: 12px;
-        border: 2px solid var(--line-strong);
-        min-height: 52px;
-        color: var(--text);
-        background: rgba(0,0,0,0.4);
-        padding: 0 1rem;
-        font-size: 0.98rem;
-        font-weight: 550;
-        transition: all 0.2s ease;
-        width: 100%;
-        box-sizing: border-box;
-      }
-      .raffle__form input::placeholder {
-        color: rgba(255,255,255,0.35);
-      }
-      .raffle__form input:focus {
-        outline: none;
-        border-color: var(--green-bright);
-        background: rgba(0,0,0,0.3);
-        box-shadow: 0 0 0 4px rgba(139,232,50,0.15);
-      }
-      .raffle__submit {
-        justify-self: stretch;
-        width: 100%;
-        min-height: 56px;
-        padding: 0 2rem;
-        font-size: 1.1rem;
-        font-weight: 900;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #8be832, #5cbb12);
-        color: #0b0f0b;
-        border: none;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        margin-top: 0.5rem;
-      }
-      .raffle__submit:hover {
-        box-shadow: 0 0 30px rgba(139,232,50,0.45);
-        transform: translateY(-1px);
-      }
-      .raffle__submit:active {
-        transform: translateY(1px);
-      }
-      .raffle__rule {
-        color: var(--muted-2);
-        font-size: 0.8rem;
-        line-height: 1.5;
-        margin-top: 1.5rem;
-      }
-      .form-result {
-        margin-top: 1rem;
-        padding: 1.25rem 1.5rem;
-        border-radius: 12px;
-        border: 1px solid rgba(139,232,50,0.3);
-        background: rgba(139,232,50,0.08);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-      }
-      @media (max-width: 768px) {
-        .raffle__form {
-          grid-template-columns: 1fr;
-        }
-        .raffle__submit {
-          width: 100%;
-          justify-self: stretch;
-        }
-        .raffle__intro {
-          flex-direction: column;
-          align-items: flex-start;
-          text-align: left;
-        }
-        .raffle__sub {
-          max-width: 100%;
-        }
-      }
     </style>
   </head>
   <body>
@@ -398,65 +176,59 @@
         </div>
       </section>
 
-      <!-- ============ SPLIT-LAYOUT RAFFLE SECTION ============ -->
+      <!-- ============ TIRAGE AU SORT ============ -->
       <section class="raffle-section" aria-labelledby="tirage-title">
         <div class="container">
           <div class="raffle" id="tirage">
-            <div class="raffle__body">
-              <!-- Left side: content -->
-              <div class="raffle__content">
-                <div class="raffle__badges">
-                  <span class="badge badge--exclusive">Exclusif Club</span>
-                  <span class="badge badge--demo">Démonstration</span>
-                </div>
+            <div class="raffle__intro">
+              <span class="raffle__icon" data-icon="gift" aria-hidden="true"></span>
+              <div>
                 <h2 class="raffle__title" id="tirage-title">Tirage au sort gratuit</h2>
-                <p class="raffle__sub">Aperçu du formulaire — le service du club n'est pas connecté.</p>
-                <div class="raffle__gift" aria-hidden="true">🎁</div>
-                <p class="raffle__fineprint">
-                  Une seule participation par numéro. Ton numéro sert uniquement à te contacter si tu gagnes.
+                <p class="raffle__sub">
+                  <span class="badge badge--demo">Démonstration</span>
+                  <span>Aperçu du formulaire — le service du club n’est pas connecté.</span>
                 </p>
               </div>
-
-              <!-- Right side: form card -->
-              <div class="raffle__card">
-                <span class="card__header">Inscription rapide</span>
-                <form class="raffle__form" id="tgForm" novalidate>
-                  <div class="field">
-                    <label for="tgNom">Prénom et nom</label>
-                    <input
-                      id="tgNom"
-                      name="nom"
-                      type="text"
-                      maxlength="60"
-                      placeholder="Prénom et nom"
-                      autocomplete="name"
-                      required
-                      aria-describedby="tgNomErr"
-                    />
-                    <p class="field__error" id="tgNomErr" role="alert"></p>
-                  </div>
-                  <div class="field">
-                    <label for="tgTel">Téléphone</label>
-                    <input
-                      id="tgTel"
-                      name="tel"
-                      type="tel"
-                      inputmode="tel"
-                      maxlength="20"
-                      placeholder="Téléphone (ex : 29 77 33 19)"
-                      autocomplete="tel"
-                      required
-                      aria-describedby="tgTelErr tgRule"
-                    />
-                    <p class="field__error" id="tgTelErr" role="alert"></p>
-                  </div>
-                  <button class="raffle__submit" type="submit">
-                    Je participe à l'événement →
-                  </button>
-                </form>
-                <div class="form-result" id="tgRes" aria-live="polite"></div>
-              </div>
             </div>
+            <form class="raffle__form" id="tgForm" novalidate>
+              <div class="field">
+                <label for="tgNom">Prénom et nom</label>
+                <input
+                  id="tgNom"
+                  name="nom"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Prénom et nom"
+                  autocomplete="name"
+                  required
+                  aria-describedby="tgNomErr"
+                />
+                <p class="field__error" id="tgNomErr" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="tgTel">Téléphone</label>
+                <input
+                  id="tgTel"
+                  name="tel"
+                  type="tel"
+                  inputmode="tel"
+                  maxlength="20"
+                  placeholder="Téléphone (ex : 29 77 33 19)"
+                  autocomplete="tel"
+                  required
+                  aria-describedby="tgTelErr tgRule"
+                />
+                <p class="field__error" id="tgTelErr" role="alert"></p>
+              </div>
+              <button class="btn btn--primary raffle__submit" type="submit">
+                Je participe
+                <span class="icon-slot" data-icon="arrowRight" aria-hidden="true"></span>
+              </button>
+            </form>
+            <p class="raffle__rule" id="tgRule">
+              Une seule participation par numéro. Ton numéro sert uniquement à te contacter si tu gagnes.
+            </p>
+            <div class="form-result" id="tgRes" aria-live="polite"></div>
           </div>
         </div>
       </section>
