@@ -2688,6 +2688,7 @@
             var target = panoZones.scrollLeft + (chipRect.left - zoneRect.left) - (zoneRect.width - chipRect.width) / 2;
             target = Math.max(0, Math.min(max, target));
             if (Math.abs(panoZones.scrollLeft - target) < 2) return;
+            if (window.__chipAutoScroll) window.__chipAutoScroll.pause(panoZones, 900);
             if (panoZones.scrollTo) {
               panoZones.scrollTo({ left: target, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
             } else {
@@ -2721,7 +2722,168 @@
           });
         }
 
+        function initAutoScrollRows() {
+          var reduce =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduce) {
+            window.__chipAutoScroll = { pause: function () {}, refresh: function () {} };
+            return;
+          }
+
+          var rows = [document.getElementById('panoZones'), document.getElementById('zones')];
+          var controllers = [];
+
+          function setup(el) {
+            if (!el) return null;
+            var rafId = null;
+            var lastTs = 0;
+            var dir = 1;
+            var travel = 0;
+            var pausedUntil = 0;
+            var dwellUntil = 0;
+            var interacting = false;
+            var visible = true;
+            var SPEED = 34;
+            var EDGE_PAUSE = 1100;
+            var RESUME_DELAY = 2600;
+
+            el.style.scrollBehavior = 'auto';
+
+            function maxScroll() {
+              return Math.max(0, el.scrollWidth - el.clientWidth);
+            }
+
+            function stop() {
+              if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+              lastTs = 0;
+            }
+
+            function schedule() {
+              if (rafId === null && visible && !document.hidden && maxScroll() > 2) {
+                rafId = requestAnimationFrame(tick);
+              }
+            }
+
+            function tick(ts) {
+              rafId = null;
+              if (!visible || document.hidden) return;
+              var max = maxScroll();
+              if (max <= 2) {
+                lastTs = 0;
+                return;
+              }
+              if (!lastTs) lastTs = ts;
+              var dt = Math.min(64, ts - lastTs);
+              lastTs = ts;
+              if (!interacting && ts >= pausedUntil && ts >= dwellUntil) {
+                travel += (dir * SPEED * dt) / 1000;
+                var whole = Math.trunc(travel);
+                if (whole !== 0) {
+                  travel -= whole;
+                  var next = el.scrollLeft + whole;
+                  if (next >= max) {
+                    next = max;
+                    dir = -1;
+                    travel = 0;
+                    dwellUntil = ts + EDGE_PAUSE;
+                  } else if (next <= 0) {
+                    next = 0;
+                    dir = 1;
+                    travel = 0;
+                    dwellUntil = ts + EDGE_PAUSE;
+                  }
+                  el.scrollLeft = next;
+                }
+              }
+              schedule();
+            }
+
+            function pause(ms) {
+              pausedUntil = Math.max(pausedUntil, performance.now() + (ms || 0));
+            }
+
+            function onDown() {
+              interacting = true;
+            }
+            function onUp() {
+              interacting = false;
+              pausedUntil = performance.now() + RESUME_DELAY;
+            }
+
+            el.addEventListener('pointerdown', onDown, { passive: true });
+            el.addEventListener('touchstart', onDown, { passive: true });
+            el.addEventListener(
+              'wheel',
+              function () {
+                pause(RESUME_DELAY);
+              },
+              { passive: true }
+            );
+            el.addEventListener('pointerup', onUp, { passive: true });
+            el.addEventListener('pointercancel', onUp, { passive: true });
+            el.addEventListener('touchend', onUp, { passive: true });
+            el.addEventListener('touchcancel', onUp, { passive: true });
+            window.addEventListener('pointerup', onUp, { passive: true });
+            el.addEventListener('click', function () {
+              pause(1800);
+            });
+
+            function refresh() {
+              if (maxScroll() > 2) {
+                schedule();
+              } else {
+                stop();
+              }
+            }
+
+            if (typeof ResizeObserver === 'function') {
+              new ResizeObserver(refresh).observe(el);
+            }
+            window.addEventListener('resize', refresh);
+            if (typeof IntersectionObserver === 'function') {
+              new IntersectionObserver(
+                function (entries) {
+                  visible = entries[0].isIntersecting;
+                  if (visible) schedule();
+                  else stop();
+                },
+                { threshold: 0.05 }
+              ).observe(el);
+            }
+            document.addEventListener('visibilitychange', function () {
+              if (document.hidden) stop();
+              else schedule();
+            });
+
+            refresh();
+            return { pause: pause, refresh: refresh, stop: stop, schedule: schedule };
+          }
+
+          rows.forEach(function (el) {
+            var c = setup(el);
+            if (c) controllers.push({ el: el, c: c });
+          });
+
+          window.__chipAutoScroll = {
+            pause: function (el, ms) {
+              controllers.forEach(function (item) {
+                if (item.el === el) item.c.pause(ms);
+              });
+            },
+            refresh: function () {
+              controllers.forEach(function (item) {
+                item.c.refresh();
+              });
+            }
+          };
+        }
+
         function initVisit() {
+          initAutoScrollRows();
           initVisitGallery();
           initPanoramaMeta();
         }
