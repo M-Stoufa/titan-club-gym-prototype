@@ -14,7 +14,7 @@ export function initPosters(lightbox) {
   const nextBtn = $('#postersNext');
   if (!strip) return;
 
-  strip.innerHTML = PROGRAMMES.map(
+  const posterMarkup = PROGRAMMES.map(
     (p, i) => `
       <button
         class="poster"
@@ -35,6 +35,11 @@ export function initPosters(lightbox) {
         <span class="poster__zoom" aria-hidden="true">${icon('expand')}</span>
       </button>`,
   ).join('');
+
+  strip.innerHTML = `<div class="posters__track">${posterMarkup}${posterMarkup}</div>`;
+  if (window.matchMedia('(min-width: 900px)').matches) {
+    strip.classList.add('is-css-motion');
+  }
 
   const items = $$('.poster', strip);
   enableDragScroll(strip);

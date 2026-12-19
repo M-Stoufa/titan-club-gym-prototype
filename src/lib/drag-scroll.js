@@ -13,6 +13,7 @@ export function enableDragScroll(el) {
   let suppressClick = false;
 
   el.addEventListener('pointerdown', (e) => {
+    if (el.classList.contains('is-css-motion')) return;
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     pointerId = e.pointerId;
     startX = e.clientX;

@@ -2291,6 +2291,38 @@
       .reveal-el{opacity:0;transition:opacity .6s ease,transform .6s ease}
       .mobile-nav a{opacity:0;transition:opacity .3s ease,transform .3s ease}
       .lightbox__dialog{transition:transform .25s var(--ease),opacity .25s ease}
+      /* ============ PROGRAMMES — GARANTIED CROSS-BROWSER AUTO-MOTION ============ */
+      @media (min-width: 900px) {
+        #posters.is-css-motion {
+          overflow-x: hidden;
+          scroll-snap-type: none;
+          cursor: grab;
+        }
+        #posters.is-css-motion .posters__track {
+          display: flex;
+          width: max-content;
+          gap: 14px;
+          animation: postersLr 18s ease-in-out infinite alternate;
+          will-change: transform;
+        }
+        #posters.is-css-motion:hover .posters__track,
+        #posters.is-css-motion:active .posters__track,
+        #posters.is-css-motion.is-dragging .posters__track {
+          animation-play-state: paused;
+        }
+        @keyframes postersLr {
+          0%, 8%   { transform: translate3d(0, 0, 0); }
+          92%, 100% { transform: translate3d(calc(-100% + 100vw - 288px), 0, 0); }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #posters.is-css-motion .posters__track,
+        #posters.is-css-motion:hover .posters__track,
+        #posters.is-css-motion:active .posters__track {
+          animation: none !important;
+          transform: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3409,6 +3441,9 @@
           function setup(row) {
             var el = row.el;
             if (!el) return null;
+            if (el.id === 'posters' && window.matchMedia('(min-width: 900px)').matches) {
+              return { pause: function () {}, refresh: function () {}, stop: function () {}, schedule: function () {} };
+            }
             var rafId = null;
             var lastTs = 0;
             var dir = 1;
@@ -3612,8 +3647,36 @@
           };
         }
 
+        function initDesktopPosterCssMotion() {
+          var strip = document.getElementById('posters');
+          if (!strip || typeof window.matchMedia !== 'function') return;
+
+          function applyDesktopMotion() {
+            if (!window.matchMedia('(min-width: 900px)').matches) {
+              strip.classList.remove('is-css-motion');
+              return;
+            }
+
+            var posters = Array.prototype.slice.call(strip.querySelectorAll('.poster'));
+            if (!posters.length) return;
+            strip.classList.add('is-css-motion');
+
+            var track = strip.querySelector('.posters__track');
+            if (!track) {
+              track = document.createElement('div');
+              track.className = 'posters__track';
+              posters.forEach(function (poster) { track.appendChild(poster); });
+              strip.appendChild(track);
+            }
+          }
+
+          applyDesktopMotion();
+          window.addEventListener('resize', applyDesktopMotion);
+        }
+
         function initVisit() {
           initAutoScrollRows();
+          initDesktopPosterCssMotion();
           initVisitGallery();
           initPanoramaMeta();
         }
