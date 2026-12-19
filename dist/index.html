@@ -1800,6 +1800,476 @@
           padding-inline: 0.85rem;
         }
       }
+
+      /* ============ COACH PRIVÉ — REDESIGN ============ */
+      #coach .coach-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+        overflow: hidden;
+        padding: clamp(16px, 3vw, 30px);
+        border-radius: 26px;
+        border: 1px solid rgba(139, 232, 50, 0.18);
+        background:
+          radial-gradient(circle at 100% 0%, rgba(139, 232, 50, 0.12), transparent 42%),
+          linear-gradient(150deg, rgba(18, 26, 16, 0.92), rgba(8, 12, 8, 0.96));
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.04);
+      }
+      #coach .coach-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-image:
+          linear-gradient(rgba(139, 232, 50, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 232, 50, 0.035) 1px, transparent 1px);
+        background-size: 34px 34px;
+        -webkit-mask-image: radial-gradient(circle at 88% 0%, #000, transparent 62%);
+        mask-image: radial-gradient(circle at 88% 0%, #000, transparent 62%);
+        pointer-events: none;
+      }
+      #coach .coach-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      #coach .coach-card__head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.65rem 0.85rem;
+      }
+      #coach .coach-card__badge {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        color: var(--green-bright);
+        border: 1px solid rgba(139, 232, 50, 0.25);
+        background: linear-gradient(150deg, rgba(139, 232, 50, 0.16), rgba(92, 187, 18, 0.06));
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+      }
+      #coach .coach-card__badge .icon-slot {
+        width: 20px;
+        height: 20px;
+      }
+      #coach .coach-card__intro {
+        flex: 1 1 220px;
+        max-width: 56ch;
+        margin: 0;
+        color: var(--text-soft);
+        font-size: clamp(0.9rem, 1.3vw, 0.98rem);
+        line-height: 1.5;
+      }
+      #coach .coach-steps {
+        display: none;
+        align-items: center;
+        gap: 0.2rem;
+        margin: 0 0 0 auto;
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-head);
+        font-style: italic;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted-2);
+        white-space: nowrap;
+      }
+      #coach .coach-steps li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      #coach .coach-steps li + li::before {
+        content: '';
+        display: inline-block;
+        width: 16px;
+        height: 1px;
+        margin: 0 0.25rem;
+        background: rgba(139, 232, 50, 0.32);
+      }
+      #coach .coach-steps li span {
+        color: var(--green-bright);
+        font-family: var(--font-body);
+        font-style: normal;
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+      }
+
+      #coach .coach-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      #coach .coach-picker {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      #coach .coach-picker .form-legend {
+        margin: 0 0 0.65rem;
+        padding: 0;
+      }
+      #coach .coach-heading,
+      #coach .coach-subhead {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0;
+        font-family: var(--font-head);
+        font-style: italic;
+        font-weight: 700;
+        font-size: 1.02rem;
+        letter-spacing: 0.07em;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #f0f6ea;
+      }
+      #coach .coach-step {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        height: 23px;
+        padding: 0 0.42rem;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 232, 50, 0.28);
+        background: rgba(139, 232, 50, 0.12);
+        color: var(--green-bright);
+        font-family: var(--font-body);
+        font-style: normal;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+
+      #coach .coach-grid {
+        counter-reset: coach;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+      }
+      #coach .coach-option {
+        display: block;
+        min-width: 0;
+        height: 100%;
+        counter-increment: coach;
+      }
+      #coach .coach-option__body {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1 / 1;
+        padding: 0.62rem 0.62rem 0.66rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        background: #0a0f0a;
+        text-align: left;
+        transition: transform 0.28s var(--ease), border-color 0.2s ease, box-shadow 0.25s ease;
+      }
+      #coach .coach-option__body::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(5, 9, 5, 0.1) 0%,
+          rgba(5, 9, 5, 0.02) 32%,
+          rgba(5, 9, 5, 0.55) 66%,
+          rgba(4, 8, 4, 0.97) 100%
+        );
+      }
+      #coach .coach-option__body::before {
+        content: '0' counter(coach);
+        position: absolute;
+        top: 0.55rem;
+        left: 0.58rem;
+        z-index: 2;
+        padding: 0.12rem 0.45rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(5, 9, 5, 0.55);
+        color: #dff5c8;
+        font-family: var(--font-head);
+        font-size: 0.72rem;
+        font-style: italic;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.35;
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+      }
+      #coach .coach-option__img {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border-radius: 0;
+        object-fit: cover;
+        object-position: center 22%;
+        filter: saturate(0.94) brightness(0.9);
+        pointer-events: none;
+        transition: transform 0.5s var(--ease), filter 0.3s ease;
+      }
+      #coach .coach-option:hover .coach-option__body {
+        border-color: rgba(139, 232, 50, 0.55);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+      }
+      #coach .coach-option:hover .coach-option__img {
+        transform: scale(1.05);
+        filter: saturate(1) brightness(0.98);
+      }
+      #coach .coach-option__name {
+        position: relative;
+        z-index: 2;
+        font-family: var(--font-head);
+        font-style: italic;
+        font-weight: 800;
+        font-size: clamp(1.14rem, 2vw, 1.38rem);
+        letter-spacing: 0.045em;
+        line-height: 0.95;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      }
+      #coach .coach-option__role {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        margin-top: 0.32rem;
+        padding: 0.14rem 0.5rem;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 232, 50, 0.26);
+        background: rgba(7, 11, 7, 0.55);
+        color: var(--green-bright);
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        line-height: 1.35;
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+      }
+      #coach .coach-option__check {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--green-bright);
+        color: var(--green-ink);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(6, 19, 10, 0.55);
+        opacity: 0;
+        transform: scale(0.5);
+        transition: opacity 0.2s ease, transform 0.2s var(--ease);
+      }
+      #coach .coach-option__check .icon {
+        width: 15px;
+        height: 15px;
+        stroke-width: 2.6px;
+      }
+      #coach .coach-option input:checked + .coach-option__body {
+        border-color: var(--green-bright);
+        background: #0a0f0a;
+        box-shadow: 0 0 0 2px rgba(139, 232, 50, 0.42), 0 16px 30px rgba(0, 0, 0, 0.42);
+      }
+      #coach .coach-option input:checked + .coach-option__body .coach-option__check {
+        opacity: 1;
+        transform: scale(1);
+      }
+      #coach .coach-option input:focus-visible + .coach-option__body {
+        outline: 3px solid var(--green-bright);
+        outline-offset: 2px;
+      }
+      #coach .coach-option input[aria-invalid='true'] + .coach-option__body {
+        border-color: rgba(255, 122, 122, 0.55);
+      }
+      #coach .coach-picker > .field__error {
+        margin-top: 0.5rem;
+      }
+
+      #coach .coach-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.9rem;
+        align-content: start;
+      }
+      #coach .coach-fields .field {
+        gap: 0.38rem;
+        margin: 0;
+      }
+      #coach .field label,
+      #coach .field .field__label {
+        color: #a9b8a2;
+        font-size: 0.72rem;
+        letter-spacing: 0.11em;
+      }
+      #coach input[type='text'],
+      #coach select {
+        min-height: 50px;
+        border-radius: 13px;
+        border-color: rgba(255, 255, 255, 0.12);
+        background-color: rgba(4, 7, 4, 0.55);
+        padding: 0.75rem 0.95rem;
+        font-size: 0.96rem;
+      }
+      #coach select {
+        padding-right: 2.6rem;
+      }
+      #coach input[type='text']::placeholder {
+        color: #7b8874;
+      }
+      #coach input[type='text']:hover,
+      #coach select:hover {
+        border-color: rgba(139, 232, 50, 0.4);
+      }
+      #coach input[type='text']:focus,
+      #coach select:focus {
+        border-color: var(--green-bright);
+        background-color: rgba(4, 7, 4, 0.78);
+        box-shadow: 0 0 0 4px rgba(92, 187, 18, 0.2);
+      }
+      #coach input[aria-invalid='true'] {
+        border-color: var(--danger-line);
+        box-shadow: 0 0 0 4px rgba(255, 122, 122, 0.16);
+      }
+      #coach .coach-days {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      #coach .chip-group {
+        gap: 0.42rem;
+        margin-top: 0.08rem;
+      }
+      #coach .chip-group .chip {
+        min-height: 36px;
+        padding: 0.32rem 0.78rem;
+        border-color: rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.035);
+        color: var(--text-soft);
+        font-family: var(--font-head);
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+      #coach .chip-group .chip:hover {
+        border-color: rgba(139, 232, 50, 0.55);
+        color: #fff;
+        background: rgba(139, 232, 50, 0.08);
+      }
+      #coach .chip-group .chip:has(input:checked) {
+        border-color: transparent;
+        background: linear-gradient(135deg, #a8f44e 0%, #64c819 100%);
+        color: var(--green-ink);
+        box-shadow: 0 6px 16px rgba(92, 187, 18, 0.28);
+      }
+      #coach .coach-submit {
+        width: 100%;
+        min-width: 0;
+        min-height: 54px;
+        margin-top: 0.15rem;
+        justify-self: stretch;
+        padding: 0.9rem 1.35rem;
+        font-size: 1.12rem;
+        letter-spacing: 0.07em;
+        background: linear-gradient(135deg, #b0f556 0%, #6fd11c 48%, #4fa90e 100%);
+      }
+      #coach .form-result:empty {
+        display: none;
+      }
+      #coach .form-result:not(:empty) {
+        margin-top: 0.1rem;
+      }
+      @media (min-width: 560px) {
+        #coach .coach-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        #coach .coach-layout {
+          display: grid;
+          grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+          align-items: stretch;
+          gap: clamp(1.15rem, 2.2vw, 1.75rem);
+        }
+        #coach .coach-picker {
+          height: 100%;
+        }
+        #coach .coach-grid {
+          flex: 1;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-auto-rows: 1fr;
+          gap: 0.8rem;
+        }
+        #coach .coach-option__body {
+          aspect-ratio: auto;
+          min-height: 190px;
+          padding: 0.8rem 0.8rem 0.85rem;
+        }
+        #coach .coach-option__name {
+          font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+        }
+        #coach .coach-fields {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          padding: clamp(18px, 2vw, 24px);
+          border-radius: 20px;
+          border: 1px solid rgba(139, 232, 50, 0.14);
+          background: linear-gradient(160deg, rgba(20, 28, 18, 0.72), rgba(9, 13, 8, 0.86));
+          box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+        }
+        #coach .coach-subhead {
+          margin-bottom: 0.1rem;
+        }
+        #coach .coach-submit {
+          margin-top: auto;
+        }
+      }
+      @media (min-width: 1020px) {
+        #coach .coach-steps {
+          display: inline-flex;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #coach .coach-option__body,
+        #coach .coach-option__body:hover,
+        #coach .coach-option__img,
+        #coach .coach-option:hover .coach-option__img {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2429,49 +2899,70 @@
           </header>
 
           <form class="card coach-card" id="coachForm" novalidate>
-            <p class="coach-card__intro">
-              Choisis ton coach, ton objectif et tes disponibilités : on te confirme ta première
-              séance sur WhatsApp.
-            </p>
+            <div class="coach-card__head">
+              <span class="coach-card__badge" aria-hidden="true">
+                <span class="icon-slot" data-icon="whatsapp"></span>
+              </span>
+              <p class="coach-card__intro">
+                Choisis ton coach, ton objectif et tes disponibilités : on te confirme ta première
+                séance sur WhatsApp.
+              </p>
+              <ol class="coach-steps" aria-label="Étapes de la demande">
+                <li><span>01</span>Coach</li>
+                <li><span>02</span>Séance</li>
+                <li><span>03</span>WhatsApp</li>
+              </ol>
+            </div>
 
-            <fieldset class="coach-picker">
-              <legend class="form-legend">Ton coach</legend>
-              <div class="coach-grid" id="coachList"></div>
-              <p class="field__error" id="cfCoachErr" role="alert"></p>
-            </fieldset>
-
-            <div class="coach-fields">
-              <div class="field">
-                <label for="cfNom">Nom et prénom</label>
-                <input
-                  id="cfNom"
-                  name="nom"
-                  type="text"
-                  maxlength="60"
-                  placeholder="Ex : Sami Ben Ali"
-                  autocomplete="name"
-                  required
-                  aria-describedby="cfNomErr"
-                />
-                <p class="field__error" id="cfNomErr" role="alert"></p>
-              </div>
-              <div class="field">
-                <label for="cfObj">Objectif</label>
-                <select id="cfObj" name="objectif"></select>
-              </div>
-              <fieldset class="field coach-days">
-                <legend class="field__label">Jours préférés</legend>
-                <div class="chip-group" id="cfJours"></div>
-                <p class="field__error" id="cfJoursErr" role="alert"></p>
+            <div class="coach-layout">
+              <fieldset class="coach-picker">
+                <legend class="form-legend">
+                  <span class="coach-heading">
+                    <span class="coach-step" aria-hidden="true">01</span>
+                    Choisis ton coach
+                  </span>
+                </legend>
+                <div class="coach-grid" id="coachList"></div>
+                <p class="field__error" id="cfCoachErr" role="alert"></p>
               </fieldset>
-              <div class="field">
-                <label for="cfH">Heure préférée</label>
-                <select id="cfH" name="heure"></select>
+
+              <div class="coach-fields">
+                <p class="coach-subhead">
+                  <span class="coach-step" aria-hidden="true">02</span>
+                  <span>Ta séance</span>
+                </p>
+                <div class="field">
+                  <label for="cfNom">Nom et prénom</label>
+                  <input
+                    id="cfNom"
+                    name="nom"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Ex : Sami Ben Ali"
+                    autocomplete="name"
+                    required
+                    aria-describedby="cfNomErr"
+                  />
+                  <p class="field__error" id="cfNomErr" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="cfObj">Objectif</label>
+                  <select id="cfObj" name="objectif"></select>
+                </div>
+                <fieldset class="field coach-days">
+                  <legend class="field__label">Jours préférés</legend>
+                  <div class="chip-group" id="cfJours"></div>
+                  <p class="field__error" id="cfJoursErr" role="alert"></p>
+                </fieldset>
+                <div class="field">
+                  <label for="cfH">Heure préférée</label>
+                  <select id="cfH" name="heure"></select>
+                </div>
+                <button class="btn btn--primary btn--lg btn--block coach-submit" type="submit">
+                  <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
+                  Envoyer ma demande
+                </button>
               </div>
-              <button class="btn btn--primary btn--lg btn--block coach-submit" type="submit">
-                <span class="icon-slot" data-icon="whatsapp" aria-hidden="true"></span>
-                Envoyer ma demande
-              </button>
             </div>
             <div class="form-result" id="cfRes" aria-live="polite"></div>
           </form>
