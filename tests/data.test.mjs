@@ -283,13 +283,13 @@ test('programme posters cover Monday to Sunday with exact alt text', () => {
   assert.deepEqual(
     PROGRAMMES.map((p) => [p.day, p.file, p.alt]),
     [
-      ['Lundi', 'live/programme-lundi.jpg', 'Programme lundi'],
-      ['Mardi', 'live/programme-mardi.jpg', 'Programme mardi'],
-      ['Mercredi', 'live/programme-mercredi.jpg', 'Programme mercredi'],
-      ['Jeudi', 'live/programme-jeudi.jpg', 'Programme jeudi'],
-      ['Vendredi', 'live/programme-vendredi.jpg', 'Programme vendredi'],
-      ['Samedi', 'live/programme-samedi.jpg', 'Programme samedi'],
-      ['Dimanche', 'live/programme-dimanche.jpg', 'Programme dimanche'],
+      ['Lundi', 'live/programme-lundi.webp', 'Programme lundi'],
+      ['Mardi', 'live/programme-mardi.webp', 'Programme mardi'],
+      ['Mercredi', 'live/programme-mercredi.webp', 'Programme mercredi'],
+      ['Jeudi', 'live/programme-jeudi.webp', 'Programme jeudi'],
+      ['Vendredi', 'live/programme-vendredi.webp', 'Programme vendredi'],
+      ['Samedi', 'live/programme-samedi.webp', 'Programme samedi'],
+      ['Dimanche', 'live/programme-dimanche.webp', 'Programme dimanche'],
     ],
   );
 });
@@ -302,8 +302,8 @@ test('every referenced image exists on disk under public/assets/img', () => {
     ...CLUB_PHOTOS.map((p) => p.file),
     ...COACHS.map((c) => c.image),
     ...PROGRAMMES.map((p) => p.file),
-    ...PANOS.map((p) => `live/pano-${String(p.n).padStart(2, '0')}.jpg`),
-    ...GALERIE.map((p) => `live/visite-${String(p.n).padStart(2, '0')}.jpg`),
+    ...PANOS.map((p) => `live/pano-${String(p.n).padStart(2, '0')}.webp`),
+    ...GALERIE.map((p) => `live/visite-${String(p.n).padStart(2, '0')}.webp`),
     'live/visite-poster.jpg',
     'live/visite.mp4',
     'live/icon-192.png',
@@ -318,8 +318,8 @@ test('every referenced image exists on disk under public/assets/img', () => {
 test('image URL helpers respect the relative base', () => {
   assert.equal(imgUrl('logo.webp'), './assets/img/logo.webp');
   assert.equal(imgUrl('/2.webp'), './assets/img/2.webp');
-  assert.equal(panoUrl(3), './assets/img/live/pano-03.jpg');
-  assert.equal(visiteUrl(12), './assets/img/live/visite-12.jpg');
+  assert.equal(panoUrl(3), './assets/img/live/pano-03.webp');
+  assert.equal(visiteUrl(12), './assets/img/live/visite-12.webp');
 });
 
 test('demo copy is explicit, honest and in French', () => {

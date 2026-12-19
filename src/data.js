@@ -333,13 +333,13 @@ export const VISITE_ZONES = VISITE.map((group) => group.zone);
 
 /** The 7 weekly programme posters, verified from the live page. */
 export const PROGRAMMES = [
-  { day: 'Lundi', file: 'live/programme-lundi.jpg', alt: 'Programme lundi' },
-  { day: 'Mardi', file: 'live/programme-mardi.jpg', alt: 'Programme mardi' },
-  { day: 'Mercredi', file: 'live/programme-mercredi.jpg', alt: 'Programme mercredi' },
-  { day: 'Jeudi', file: 'live/programme-jeudi.jpg', alt: 'Programme jeudi' },
-  { day: 'Vendredi', file: 'live/programme-vendredi.jpg', alt: 'Programme vendredi' },
-  { day: 'Samedi', file: 'live/programme-samedi.jpg', alt: 'Programme samedi' },
-  { day: 'Dimanche', file: 'live/programme-dimanche.jpg', alt: 'Programme dimanche' },
+  { day: 'Lundi', file: 'live/programme-lundi.webp', alt: 'Programme lundi' },
+  { day: 'Mardi', file: 'live/programme-mardi.webp', alt: 'Programme mardi' },
+  { day: 'Mercredi', file: 'live/programme-mercredi.webp', alt: 'Programme mercredi' },
+  { day: 'Jeudi', file: 'live/programme-jeudi.webp', alt: 'Programme jeudi' },
+  { day: 'Vendredi', file: 'live/programme-vendredi.webp', alt: 'Programme vendredi' },
+  { day: 'Samedi', file: 'live/programme-samedi.webp', alt: 'Programme samedi' },
+  { day: 'Dimanche', file: 'live/programme-dimanche.webp', alt: 'Programme dimanche' },
 ];
 
 /**
@@ -444,11 +444,11 @@ export function imgUrl(path) {
 }
 
 export function panoUrl(n) {
-  return imgUrl(`live/pano-${String(n).padStart(2, '0')}.jpg`);
+  return imgUrl(`live/pano-${String(n).padStart(2, '0')}.webp`);
 }
 
 export function visiteUrl(n) {
-  return imgUrl(`live/visite-${String(n).padStart(2, '0')}.jpg`);
+  return imgUrl(`live/visite-${String(n).padStart(2, '0')}.webp`);
 }
 
 /** Honest, clearly-labelled demo notices (no real request is ever sent). */

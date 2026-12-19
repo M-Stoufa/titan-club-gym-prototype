@@ -28,6 +28,7 @@ export function initPanorama() {
   let isFull = false;
   let autoStopped = prefersReducedMotion();
   let visible = true;
+  let started = false;
   let raf = null;
   let lastT = 0;
   let acc = 0;
@@ -68,6 +69,7 @@ export function initPanorama() {
   }
 
   function show(index, { reset = true } = {}) {
+    started = true;
     cur = (index + PANOS.length) % PANOS.length;
     const pano = PANOS[cur];
     if (tag) tag.textContent = pano.zone;
@@ -239,6 +241,24 @@ export function initPanorama() {
     else if (visible && !autoStopped) startLoop();
   });
 
-  show(0);
-  if (!autoStopped) watchVisibility();
+  function start() {
+    if (!started) show(0);
+    if (!autoStopped) watchVisibility();
+  }
+
+  // Defer loading the panorama photos until the card is about to enter the
+  // viewport (keeps the initial page load light).
+  if (typeof IntersectionObserver === 'function') {
+    const loader = new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        start();
+      },
+      { rootMargin: '600px 0px' },
+    );
+    loader.observe(card);
+  } else {
+    start();
+  }
 }

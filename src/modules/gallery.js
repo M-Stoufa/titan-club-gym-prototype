@@ -41,9 +41,9 @@ export function initGallery(lightbox) {
         <img
           src="${visiteUrl(photo.n)}"
           alt="Salle TITAN Club Gym — ${photo.zone}"
-          width="720"
-          height="960"
-          loading="${i < 3 ? 'eager' : 'lazy'}"
+          width="600"
+          height="800"
+          loading="lazy"
           decoding="async"
           draggable="false"
         />

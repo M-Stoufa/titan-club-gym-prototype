@@ -25,8 +25,8 @@ export function initPosters(lightbox) {
         <img
           src="${imgUrl(p.file)}"
           alt="${p.alt}"
-          width="720"
-          height="960"
+          width="600"
+          height="800"
           loading="lazy"
           decoding="async"
           draggable="false"
