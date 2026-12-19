@@ -3396,6 +3396,7 @@
             {
               el: document.getElementById('posters'),
               speed: 44,
+              desktopSpeed: 96,
               edgePause: 1300,
               resumeDelay: 2600,
               manageSnap: true,
@@ -3418,7 +3419,14 @@
             var visible = true;
             var autoSnapOff = false;
             var SPEED = row.speed || 34;
+            var DESKTOP_SPEED = row.desktopSpeed || SPEED;
             var EDGE_PAUSE = row.edgePause || 1100;
+
+            function activeSpeed() {
+              return window.matchMedia('(min-width: 900px)').matches
+                ? DESKTOP_SPEED
+                : SPEED;
+            }
             var RESUME_DELAY = row.resumeDelay || 2600;
 
             el.style.scrollBehavior = 'auto';
@@ -3474,7 +3482,7 @@
 
               if (!interacting && ts >= pausedUntil && ts >= dwellUntil && !lightboxOpen()) {
                 setAutoSnap(true);
-                travel += (dir * SPEED * dt) / 1000;
+                travel += (dir * activeSpeed() * dt) / 1000;
                 var whole = Math.trunc(travel);
                 if (whole !== 0) {
                   travel -= whole;
