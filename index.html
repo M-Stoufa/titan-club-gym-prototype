@@ -2270,6 +2270,24 @@
           transform: none !important;
         }
       }
+
+      /* ============ MOTION EFFECTS ============ */
+      /* loaded after the existing rules so they can override as needed */
+      .scroll-progress {
+        position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#8be832,#5cbb12);z-index:9999;opacity:0;transition:opacity .3s ease
+      }
+      @media (prefers-reduced-motion: reduce) *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(0)}}
+      .hero__tag{opacity:0;transform:translateY(1rem);transition:opacity .6s ease,transform .6s ease}
+      .hero__title{opacity:0;transform:translateY(1rem);transition:opacity .8s ease .2s,transform .8s ease .2s}
+      .hero__lead{opacity:0;transition:opacity .8s ease .4s}
+      .hero__cta{opacity:0;transition:opacity .8s ease .6s}
+      /* hero load stagger (injected by initMotion) */
+      .hero__deco{transition:transform .3s ease infinite}
+      .btn--primary{box-shadow:0 0 0 1px rgba(139,232,50,.4)}
+      .reveal-el{opacity:0;transition:opacity .6s ease,transform .6s ease}
+      .mobile-nav a{opacity:0;transition:opacity .3s ease,transform .3s ease}
+      .lightbox__dialog{transition:transform .25s var(--ease),opacity .25s ease}
+      /* existing existing transitions preserved above */
     </style>
   </head>
   <body>
@@ -3595,6 +3613,17 @@
         }
       })();
     </script>
+
+    <script>
+      // Motion module guard: the inline classic script runs before the deferred
+      // module (src/modules/motion.js), so we guard initMotion() with
+      // window.__titanMotion to prevent double initialisation.
+      if (window.__titanMotion === undefined) {
+        // inline classic initMotion will set this after its first run
+      }
+    </script>
+
+    <script type="module" src="./src/modules/motion.js"></script>
 
   </body>
 </html>

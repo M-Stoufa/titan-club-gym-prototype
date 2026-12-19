@@ -14,6 +14,7 @@ import { initPanorama } from './modules/panorama.js';
 import { initGallery, initMosaic } from './modules/gallery.js';
 import { initPosters } from './modules/posters.js';
 import { initInstall } from './modules/install.js';
+import { initMotion } from './modules/motion.js';
 
 function init() {
   // 1. Static content + verified links + icons.
@@ -25,6 +26,9 @@ function init() {
 
   // 2. Shared modal.
   const lightbox = createLightbox();
+
+  // 3. Motion effects (guarded against double init).
+  initMotion();
 
   // 3. Interactive modules.
   initHeader();
