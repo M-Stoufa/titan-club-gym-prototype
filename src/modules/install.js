@@ -17,17 +17,50 @@ export function initInstall() {
   let deferredPrompt = null;
   let dismissed = false;
   let shown = false;
+  let hideTimer = null;
+  let hideDeadline = 0;
+  let hideRemaining = 5000;
 
-  closeBtn?.addEventListener('click', () => {
+  function dismissSmoothly() {
+    if (dismissed) return;
     dismissed = true;
-    banner.hidden = true;
-  });
+    if (hideTimer) window.clearTimeout(hideTimer);
+    banner.classList.add('is-leaving');
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(() => {
+      banner.hidden = true;
+      banner.classList.remove('is-leaving');
+    }, reduce ? 0 : 420);
+  }
+
+  function pauseCountdown() {
+    if (!shown || dismissed || !hideDeadline) return;
+    hideRemaining = Math.max(0, hideDeadline - Date.now());
+    if (hideTimer) window.clearTimeout(hideTimer);
+  }
+
+  function resumeCountdown() {
+    if (!shown || dismissed) return;
+    hideDeadline = Date.now() + hideRemaining;
+    if (hideTimer) window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(dismissSmoothly, hideRemaining);
+  }
+
+  closeBtn?.addEventListener('click', dismissSmoothly);
+  banner.addEventListener('mouseenter', pauseCountdown);
+  banner.addEventListener('mouseleave', resumeCountdown);
+  banner.addEventListener('focusin', pauseCountdown);
+  banner.addEventListener('focusout', resumeCountdown);
 
   // Show the banner once, a moment after load so it doesn't compete with the hero.
   window.setTimeout(() => {
     if (dismissed || shown) return;
     shown = true;
     banner.hidden = false;
+    banner.classList.remove('is-leaving');
+    hideRemaining = 5000;
+    hideDeadline = Date.now() + hideRemaining;
+    hideTimer = window.setTimeout(dismissSmoothly, hideRemaining);
   }, 2600);
 
   const isIos =
@@ -50,10 +83,7 @@ export function initInstall() {
     if (text) text.textContent = 'Ajoute-la à ton écran d’accueil.';
   });
 
-  window.addEventListener('appinstalled', () => {
-    dismissed = true;
-    banner.hidden = true;
-  });
+  window.addEventListener('appinstalled', dismissSmoothly);
 
   okBtn?.addEventListener('click', async () => {
     if (deferredPrompt) {
@@ -63,8 +93,7 @@ export function initInstall() {
         await promptEvent.prompt();
         const choice = await promptEvent.userChoice;
         if (choice?.outcome === 'accepted') {
-          dismissed = true;
-          banner.hidden = true;
+          dismissSmoothly();
           return;
         }
       } catch {
