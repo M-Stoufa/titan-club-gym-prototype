@@ -3399,7 +3399,9 @@
             {
               el: document.getElementById('posters'),
               speed: 44,
-              desktopSpeed: 64,
+              desktopSpeed: 44,
+              desktopStep: true,
+              desktopStepDelay: 2800,
               edgePause: 1300,
               resumeDelay: 2600,
               manageSnap: true,
@@ -3418,6 +3420,7 @@
             var travel = 0;
             var pausedUntil = 0;
             var dwellUntil = 0;
+            var desktopStepUntil = 0;
             var interacting = false;
             var visible = true;
             var autoSnapOff = false;
@@ -3483,8 +3486,43 @@
               var dt = Math.min(64, ts - lastTs);
               lastTs = ts;
               if (!interacting && ts >= pausedUntil && ts >= dwellUntil && !lightboxOpen()) {
-                setAutoSnap(true);
-                travel += (dir * activeSpeed() * dt) / 1000;
+                if (row.desktopStep && window.matchMedia('(min-width: 900px)').matches) {
+                  if (!desktopStepUntil) desktopStepUntil = ts + (row.desktopStepDelay || 2800);
+                  if (ts >= desktopStepUntil) {
+                    var items = el.querySelectorAll('.poster');
+                    if (items.length) {
+                      var center = el.getBoundingClientRect().left + el.clientWidth / 2;
+                      var currentIndex = 0;
+                      var bestDistance = Infinity;
+                      items.forEach(function (item, index) {
+                        var rect = item.getBoundingClientRect();
+                        var distance = Math.abs(rect.left + rect.width / 2 - center);
+                        if (distance < bestDistance) {
+                          bestDistance = distance;
+                          currentIndex = index;
+                        }
+                      });
+                      var nextIndex = dir > 0
+                        ? Math.min(items.length - 1, currentIndex + 1)
+                        : Math.max(0, currentIndex - 1);
+                      if (nextIndex === currentIndex) {
+                        dir *= -1;
+                        dwellUntil = ts + EDGE_PAUSE;
+                      } else {
+                        var target = items[nextIndex];
+                        var elRect = el.getBoundingClientRect();
+                        var targetRect = target.getBoundingClientRect();
+                        var targetLeft = el.scrollLeft + targetRect.left - elRect.left - (elRect.width - targetRect.width) / 2;
+                        setAutoSnap(false);
+                        var reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        el.scrollTo({ left: Math.max(0, Math.min(max, targetLeft)), behavior: reduce ? 'auto' : 'smooth' });
+                      }
+                      desktopStepUntil = ts + (row.desktopStepDelay || 2800);
+                    }
+                  }
+                } else {
+                  setAutoSnap(true);
+                  travel += (dir * activeSpeed() * dt) / 1000;
                 var whole = Math.trunc(travel);
                 if (whole !== 0) {
                   travel -= whole;
@@ -3501,6 +3539,7 @@
                     dwellUntil = ts + EDGE_PAUSE;
                   }
                   el.scrollLeft = next;
+                  }
                 }
               }
               schedule();
