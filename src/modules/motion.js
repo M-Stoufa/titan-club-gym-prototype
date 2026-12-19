@@ -62,30 +62,33 @@ export function initMotion() {
     const tag = hero.querySelector('.hero__tag');
     const title = hero.querySelector('.hero__title');
     const lead = hero.querySelector('.hero__lead');
-    const cta = hero.querySelector('.hero__cta');
+    const cta = hero.querySelector('.hero__actions');
+    const meta = hero.querySelector('.hero__meta');
 
     if (tag) tag.style.opacity = '0', tag.style.transform = 'translateY(1rem)', tag.style.transition = 'opacity .6s ease, transform .6s ease';
     if (title) title.style.opacity = '0', title.style.transform = 'translateY(1rem)', title.style.transition = 'opacity .8s ease .2s, transform .8s ease .2s';
     if (lead) lead.style.opacity = '0', lead.style.transition = 'opacity .8s ease .4s';
     if (cta) cta.style.opacity = '0', cta.style.transition = 'opacity .8s ease .6s';
+    if (meta) meta.style.opacity = '0', meta.style.transition = 'opacity .8s ease .8s';
 
     // simple load-stagger via setTimeout (no rAF dependency)
     if (tag) setTimeout(() => { tag.style.opacity = '1'; tag.style.transform = 'none'; }, 100);
     if (title) setTimeout(() => { title.style.opacity = '1'; title.style.transform = 'none'; }, 300);
     if (lead) setTimeout(() => { lead.style.opacity = '1'; }, 500);
     if (cta) setTimeout(() => { cta.style.opacity = '1'; }, 700);
+    if (meta) setTimeout(() => { meta.style.opacity = '1'; }, 900);
   }
 
   // ── 3. Floating .hero__deco orb ───────────────────────────────────
   const deco = document.querySelector('.hero__deco');
   if (deco && !reduce) {
-    let startY = 0;
-    function floatOrb() {
-      const dy = Math.sin(raf.now() / 8000) * 12;
+    let start = performance.now();
+    function floatOrb(now) {
+      const dy = Math.sin((now - start) / 800) * 12;
       deco.style.transform = `translateY(${dy}px)`;
-      raf(floatOrb);
+      requestAnimationFrame(floatOrb);
     }
-    raf(floatOrb);
+    requestAnimationFrame(floatOrb);
   }
 
   // ── 4. CTA glow/sheen ────────────────────────────────────────────
@@ -106,7 +109,7 @@ export function initMotion() {
 
   // ── 5. IntersectionObserver one-shot scroll reveals ────────────────
   const revealTriggers = document.querySelectorAll(
-    '.section-head, .card, .grid, .kids-grid, .prices-grid, '
+    '.section-head, .card, .grid, .kids-grid, .prices-grid, ' +
     '.coach-card, .hours-card, .contact-card, .map-card, .site-footer'
   );
 
