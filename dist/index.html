@@ -1657,6 +1657,132 @@
           animation: none !important;
         }
       }
+
+      /* ============ PLANNING DES COURS — DESKTOP REDESIGN ============ */
+      @media (min-width: 900px) {
+        #planning .schedule {
+          position: relative;
+          overflow: hidden;
+          padding: clamp(20px, 2.4vw, 30px);
+          border-radius: 26px;
+          border: 1px solid rgba(139, 232, 50, 0.18);
+          background:
+            radial-gradient(circle at 100% 0%, rgba(139, 232, 50, 0.12), transparent 42%),
+            linear-gradient(150deg, rgba(18, 26, 16, 0.92), rgba(8, 12, 8, 0.96));
+          box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.04);
+        }
+        #planning .schedule::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background-image:
+            linear-gradient(rgba(139, 232, 50, 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(139, 232, 50, 0.035) 1px, transparent 1px);
+          background-size: 34px 34px;
+          -webkit-mask-image: radial-gradient(circle at 88% 0%, #000, transparent 62%);
+          mask-image: radial-gradient(circle at 88% 0%, #000, transparent 62%);
+          pointer-events: none;
+        }
+        #planning .schedule > * {
+          position: relative;
+          z-index: 1;
+        }
+        #planning .day-tabs {
+          gap: 8px;
+          margin-bottom: 1.1rem;
+        }
+        #planning .day-tab {
+          min-height: 62px;
+          border-radius: 14px;
+          border-color: rgba(255, 255, 255, 0.09);
+          background: rgba(255, 255, 255, 0.035);
+          font-size: clamp(1rem, 1.4vw, 1.16rem);
+          letter-spacing: 0.08em;
+        }
+        #planning .day-tab:hover {
+          background: rgba(139, 232, 50, 0.08);
+          border-color: rgba(139, 232, 50, 0.5);
+          color: #fff;
+        }
+        #planning .day-tab.is-active {
+          color: var(--green-ink);
+          background: linear-gradient(135deg, #9cf03f 0%, #6ed41d 55%, #58bd11 100%);
+          border-color: transparent;
+          box-shadow: 0 10px 26px rgba(92, 187, 18, 0.35), 0 0 0 1px rgba(139, 232, 50, 0.25);
+        }
+        #planning .day-tab__today {
+          top: 10px;
+          right: 10px;
+          width: 7px;
+          height: 7px;
+        }
+        #planning .class-list {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+          gap: 0.9rem;
+        }
+        #planning .class-row {
+          position: relative;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.6rem 0.9rem;
+          padding: 1.05rem 1.1rem;
+          border-radius: 16px;
+          border: 1px solid rgba(139, 232, 50, 0.14);
+          background: linear-gradient(160deg, rgba(20, 28, 18, 0.72), rgba(9, 13, 8, 0.86));
+          box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+          transition: transform 0.25s var(--ease), border-color 0.2s ease, box-shadow 0.25s ease;
+        }
+        #planning .class-row:hover {
+          transform: translateY(-2px);
+          border-color: rgba(139, 232, 50, 0.45);
+          box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+        }
+        #planning .class-row__time {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 0;
+          padding: 0.42rem 0.62rem;
+          border-radius: 10px;
+          border: 1px solid rgba(139, 232, 50, 0.24);
+          background: rgba(139, 232, 50, 0.1);
+          font-size: 1.42rem;
+          letter-spacing: 0.03em;
+        }
+        #planning .class-row__info {
+          min-width: 0;
+          flex: 1 1 140px;
+        }
+        #planning .class-row__name {
+          font-family: var(--font-head);
+          font-style: italic;
+          font-weight: 700;
+          font-size: 1.2rem;
+          letter-spacing: 0.04em;
+          line-height: 1.05;
+          text-transform: uppercase;
+        }
+        #planning .class-row__coach {
+          font-size: 0.8rem;
+        }
+        #planning .class-row__action {
+          margin-left: auto;
+        }
+        #planning .class-empty {
+          grid-column: 1 / -1;
+          padding: 1.8rem 1rem;
+        }
+      }
+      @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+        #planning .class-row,
+        #planning .class-row:hover {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
     </style>
   </head>
   <body>
