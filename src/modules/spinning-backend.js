@@ -68,3 +68,28 @@ export async function cancelBike({ reservationId, token }) {
     sessionId: row.session_id,
   };
 }
+
+export async function changeBike({ reservationId, token, newBike }) {
+  if (!supabaseConfigured || !supabase) {
+    return { ok: false, code: 'BACKEND_NOT_CONFIGURED' };
+  }
+  const { data, error } = await supabase.rpc('change_spinning_reservation_bike', {
+    p_reservation_id: reservationId,
+    p_cancellation_token_hash: token,
+    p_new_bike_number: newBike,
+  });
+  if (error) {
+    return { ok: false, code: 'BACKEND_ERROR', error };
+  }
+  const row = Array.isArray(data) ? data[0] : null;
+  if (!row) return { ok: false, code: 'NO_RESULT' };
+  if (!row.ok) return { ok: false, code: row.error || 'CHANGE_BIKE_FAILED' };
+  return {
+    ok: true,
+    code: 'CHANGED',
+    reservationId: row.reservation_id,
+    sessionId: row.session_id,
+    newBike: row.new_bike,
+    message: row.message,
+  };
+}

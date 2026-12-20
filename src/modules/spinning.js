@@ -29,6 +29,12 @@ const errorCopy = {
   INVALID_BIKE: 'Choisis un vélo disponible.',
   SESSION_NOT_FOUND: 'Cette séance n’est plus disponible à la réservation.',
   BOOKING_FAILED: 'La réservation n’a pas pu être enregistrée. Réessaie.',
+  CHANGE_BIKE_ALREADY_RESERVED: 'Ce vélo est déjà réservé pour cette séance. Choisis un autre vélo.',
+  CHANGE_BIKE_INVALID: 'Numéro de vélo invalide. Choisis un numéro entre 1 et 9.',
+  CANCELLATION_SUCCESS: 'Votre réservation a été annulée.',
+  CANCELLATION_ERROR: 'Impossible d’annuler la réservation. Réessaie.',
+  CANCELLATION_INVALID_TOKEN: 'Le code de cancellation est invalide.',
+  CANCELLATION_SESSION_ENDED: 'Cette séance a déjà commencé, l’annulation n’est plus possible.',
 };
 
 function formatSessionDate(value) {
@@ -435,6 +441,22 @@ export function initSpinning() {
     result.focus();
     await loadAvailability(selectedSessionId);
   });
+
+  /* Display reservation reference and cancellation code after booking */
+  const reservationRef = document.createElement('div');
+  reservationRef.id = 'spinningReservationRef';
+  reservationRef.className = 'spinning__reservation-ref';
+  reservationRef.style.display = 'none';
+  reservationRef.innerHTML = '<span>Référence : </span><span id="refValue">—</span>';
+
+  const cancelCode = document.createElement('div');
+  cancelCode.id = 'spinningCancelCode';
+  cancelCode.className = 'spinning__cancel-code';
+  cancelCode.style.display = 'none';
+  cancelCode.innerHTML = '<span>Code annulation : </span><span id="codeValue">—</span>';
+
+  result.appendChild(reservationRef);
+  result.appendChild(cancelCode);
 
   editButton.addEventListener('click', () => {
     result.hidden = true;

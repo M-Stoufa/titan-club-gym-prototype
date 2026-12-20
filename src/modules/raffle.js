@@ -3,8 +3,8 @@ import { $, setError } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
 
 /**
- * Raffle form — same two visible fields as the live site (full name + phone).
- * Stage 1 demo: validates locally, never sends or stores anything.
+ * Raffle form — visitors can submit their participation.
+ * Sends name + phone to TitanGYM Supabase and shows real success/duplicate/error messages.
  */
 export function initRaffle() {
   const form = $('#tgForm');
@@ -29,7 +29,7 @@ export function initRaffle() {
     clearResult();
   });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const { valid, errors } = validateRaffle({ nom: nom.value, tel: tel.value });
     setError(nom, errNom, errors.nom || '');
@@ -42,16 +42,78 @@ export function initRaffle() {
       return;
     }
 
+    // Show loading state while waiting for Supabase
     if (result) {
       result.innerHTML = `
         <div class="demo-result" role="status" tabindex="-1">
           <span class="demo-result__icon" aria-hidden="true">${icon('info')}</span>
           <div class="demo-result__body">
-            <p class="demo-result__title">Démonstration uniquement : aucune demande réelle n’a été envoyée.</p>
-            <p class="demo-result__text">Le tirage au sort du club n’est pas connecté dans cette maquette et aucune donnée n’a été enregistrée.</p>
+            <p class="demo-result__title">Enregistrement en cours…</p>
+            <p class="demo-result__text">Votre participation est en cours d'enregistrement.</p>
           </div>
         </div>`;
       result.querySelector('.demo-result')?.focus({ preventScroll: false });
     }
+
+    try {
+      const response = await submitGiveawayEntry({ fullName: nom.value, phone: tel.value });
+
+      if (response.ok) {
+        // Real success — entry was saved to TitanGYM
+        result.innerHTML = `
+          <div class="demo-result" role="status" tabindex="-1">
+            <span class="demo-result__icon" aria-hidden="true">${icon('check')}</span>
+            <div class="demo-result__body">
+              <p class="demo-result__title">${response.message}</p>
+            </div>
+          </div>`;
+      } else {
+        // Duplicate or validation error from backend
+        result.innerHTML = `
+          <div class="demo-result" role="status" tabindex="-1">
+            <span class="demo-result__icon" aria-hidden="true">${icon('error')}</span>
+            <div class="demo-result__body">
+              <p class="demo-result__title">Participation non enregistrée</p>
+              <p class="demo-result__text">${response.error}</p>
+            </div>
+          </div>`;
+      }
+    } catch (e) {
+      // Network or backend error
+      if (result) {
+        result.innerHTML = `
+          <div class="demo-result" role="status" tabindex="-1">
+            <span class="demo-result__icon" aria-hidden="true">${icon('error')}</span>
+            <div class="demo-result__body">
+              <p class="demo-result__title">Erreur de connexion</p>
+              <p class="demo-result__text">Impossible de contacter le serveur. Réessaie plus tard.</p>
+            </div>
+          </div>`;
+      }
+    }
   });
+}
+
+/**
+ * Submit the giveaway entry to TitanGYM Supabase via the controlled RPC.
+ */
+async function submitGiveawayEntry({ fullName, phone }) {
+  const { default: supabase } = await import('../lib/supabase.js');
+
+  if (!supabase || !supabaseConfigured) {
+    // Return a rejection object so the frontend can show a useful error
+    return Promise.resolve({ ok: false, error: 'Le service de réservation en ligne n\'est pas encore connecté.' });
+  }
+
+  const { data, error } = await supabase.rpc('submit_giveaway_entry', {
+    p_full_name: fullName,
+    p_phone: phone,
+  });
+
+  if (error) {
+    return { ok: false, error: error.message || 'Erreur inconnue du backend' };
+  }
+
+  // The RPC returns a JSON object {ok, message, error}
+  return data;
 }
