@@ -1,1 +1,5 @@
-node_modules/.vite/lock/*
+node_modules/
+dist/
+.env
+.env.*
+!.env.example

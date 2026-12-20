@@ -8,6 +8,18 @@ export const PHONE_ERROR_INVALID =
   'Indique un numéro de téléphone valide (ex : 29 77 33 19).';
 export const NAME_ERROR_EMPTY = 'Indique ton prénom et ton nom.';
 export const NAME_ERROR_SHORT = 'Indique ton prénom et ton nom (2 caractères minimum).';
+export const SPINNING_NAME_ERROR_EMPTY = 'Indique ton prénom et ton nom.';
+export const SPINNING_NAME_ERROR_FORMAT = 'Écris ton prénom et ton nom.';
+
+/** Match the original Spinning form rule: one first name and one last name. */
+export function validateSpinningName(value) {
+  const name = String(value ?? '').trim();
+  if (!name) return { valid: false, error: SPINNING_NAME_ERROR_EMPTY };
+  if (!/^\S+\s+\S.*$/u.test(name)) {
+    return { valid: false, error: SPINNING_NAME_ERROR_FORMAT };
+  }
+  return { valid: true, error: '' };
+}
 export const MEMBER_NAME_ERROR_EMPTY = 'Indique ton nom ou prénom.';
 export const MEMBER_NAME_ERROR_SHORT = 'Indique ton nom ou prénom (2 caractères minimum).';
 export const MATRICULE_ERROR_EMPTY = 'Indique ton matricule.';

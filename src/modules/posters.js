@@ -36,13 +36,38 @@ export function initPosters(lightbox) {
       </button>`,
   ).join('');
 
-  strip.innerHTML = `<div class="posters__track">${posterMarkup}${posterMarkup}</div>`;
-  if (window.matchMedia('(min-width: 900px)').matches) {
-    strip.classList.add('is-css-motion');
-  }
+  strip.innerHTML = posterMarkup;
 
   const items = $$('.poster', strip);
   enableDragScroll(strip);
+
+  // The desktop CSS marquee expects a single .posters__track wrapper, while
+  // mobile relies on the native flex scroll-snap row of direct .poster children.
+  const desktopQuery = window.matchMedia('(min-width: 900px)');
+  function syncDesktopTrack() {
+    const existingTrack = strip.querySelector('.posters__track');
+    if (desktopQuery.matches) {
+      strip.classList.add('is-css-motion');
+      if (!existingTrack) {
+        const track = document.createElement('div');
+        track.className = 'posters__track';
+        items.forEach((poster) => track.appendChild(poster));
+        strip.appendChild(track);
+      }
+    } else {
+      strip.classList.remove('is-css-motion');
+      if (existingTrack) {
+        items.forEach((poster) => strip.appendChild(poster));
+        existingTrack.remove();
+      }
+    }
+  }
+  syncDesktopTrack();
+  if (typeof desktopQuery.addEventListener === 'function') {
+    desktopQuery.addEventListener('change', syncDesktopTrack);
+  } else if (typeof desktopQuery.addListener === 'function') {
+    desktopQuery.addListener(syncDesktopTrack);
+  }
 
   let current = 0;
 

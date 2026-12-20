@@ -90,7 +90,7 @@ handoff content reference. `tests/data.test.mjs` locks them in.
 | Directions | `https://www.google.com/maps/dir/?api=1&destination=36.5889937,10.5073487` | Live |
 | Map embed (iframe) | `https://maps.google.com/maps?q=36.5889937,10.5073487&z=16&output=embed` | Live |
 | GPS | `36.5889937,10.5073487` | Live |
-| Spinning booking (hero CTA + each Spinning class "Réserver") | `https://docs.google.com/forms/d/e/1FAIpQLSfFBP5KW71EnziS9JIWFlUAQFmVsYnzz7ZVVDfyKSwRD2HbpA/viewform` | Live `CONFIG.spinningForm`; opens in a new tab with `rel="noopener"` |
+| Spinning booking (hero CTA + each Spinning class "Réserver") | `./spinning.html` | Dedicated Spinning reservation page; no inline booking on homepage and no external Google Form redirect |
 | Production API endpoint | **Not copied, not called** | Present in live source; deliberately excluded (lint blocks it) |
 
 ### Opening hours (live `HORAIRES`)

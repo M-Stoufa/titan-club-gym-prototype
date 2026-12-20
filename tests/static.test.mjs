@@ -23,7 +23,6 @@ test('every public section anchor required by the brief exists', () => {
     'tirage',
     'actu',
     'visite',
-    'disciplines',
     'planning',
     'kids',
     'abo',
@@ -36,18 +35,27 @@ test('every public section anchor required by the brief exists', () => {
   ]) {
     assert.ok(new RegExp(`\\sid="${id}"`).test(html), `Missing anchor #${id}`);
   }
+  // The approved current homepage has no standalone #disciplines section; classes live in Planning.
+  assert.ok(!/\sid="disciplines"/.test(html), 'stale #disciplines anchor must not return');
+  // Every non-empty internal anchor in the page must resolve to a real element.
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(ids.has(m[1]), `Broken internal anchor #${m[1]}`);
+  }
 });
 
 test('navigation preserves the source names and order', () => {
   const expected = [
-    'Le club',
-    'Disciplines',
+    'Actualités',
+    'Mon abonnement',
+    'Visite',
+    'Accès',
     'Planning',
     'Kids',
     'Tarifs',
     'Coach privé',
+    'Horaires',
     'Programmes',
-    'Contact',
   ];
   const navMatch = html.match(/<nav class="desktop-nav"[\s\S]*?<\/nav>/);
   assert.ok(navMatch, 'desktop nav missing');
@@ -60,10 +68,14 @@ test('navigation preserves the source names and order', () => {
     ...mobileMatch[0].matchAll(/<a href="#[^"]+">(?:<span[^>]*>[^<]*<\/span>)?([^<]+)<\/a>/g),
   ].map((m) => m[1].trim());
   assert.deepEqual(mobileLabels, expected);
+
+  // Desktop and mobile must point at the same approved section order.
+  const hrefs = (nav) => [...nav.matchAll(/<a href="(#[^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(hrefs(mobileMatch[0]), hrefs(navMatch[0]));
 });
 
 test('sections appear in the intended reading order', () => {
-  const order = ['accueil', 'actu', 'tirage', 'visite', 'disciplines', 'planning', 'kids', 'tarifs', 'abo', 'coach', 'affiches', 'horaires', 'acces', 'contact'];
+  const order = ['accueil', 'tirage', 'actu', 'visite', 'planning', 'kids', 'abo', 'tarifs', 'coach', 'horaires', 'affiches', 'acces', 'contact'];
   const positions = order.map((id) => html.indexOf(`id="${id}"`));
   positions.forEach((pos, i) => assert.ok(pos >= 0, `anchor ${order[i]} missing`));
   const sorted = [...positions].sort((a, b) => a - b);
@@ -71,26 +83,32 @@ test('sections appear in the intended reading order', () => {
 });
 
 test('brand lockup uses the supplied logo files as single complete lockups', () => {
-  // Desktop header: horizontal logo through <picture>, mobile: gradient logo.
+  // Approved header: one gradient logo plus the TITAN / CLUB GYM text lockup.
+  const header = html.match(/<a class="brand" href="#accueil"[\s\S]*?<\/a>/);
+  assert.ok(header, 'header brand lockup missing');
   assert.match(
-    html,
-    /<picture class="brand__lockup">[\s\S]*?<source[^>]*media="\(min-width: 1200px\)"[^>]*srcset="\.\/assets\/img\/brand\/titan-club-gym-horizontal\.png"[\s\S]*?<img[^>]*class="brand__logo"[^>]*src="\.\/assets\/img\/brand\/titan_logo_green_gradient\.png"[^>]*alt="TITAN CLUB GYM"/,
+    header[0],
+    /<img[^>]*class="brand__logo"[^>]*src="\.\/assets\/img\/brand\/titan_logo_green_gradient\.png"[^>]*alt="Logo TITAN CLUB GYM"[^>]*width="192"[^>]*height="192"/,
   );
-  // No second text lockup beside the logo, no preview image used as logo, no redrawn SVG emblem.
-  assert.ok(!/class="brand__text"/.test(html), 'brand__text must not exist');
-  assert.ok(!/alt="[^"]*"\s*\/?>[\s\S]{0,80}CLUB GYM\s*<\/span>/.test(html), 'no text beside logo');
+  assert.match(header[0], /<span class="brand__name">TITAN<\/span>/);
+  assert.match(header[0], /<span class="brand__sub">CLUB GYM<\/span>/);
+  assert.equal((header[0].match(/class="brand__logo"/g) || []).length, 1, 'exactly one header logo');
+  // No preview image used as logo, no redrawn SVG emblem.
   assert.ok(!/preview-dark-header/i.test(html), 'preview-dark-header must not be used');
   assert.ok(!/brand[^"']*\.svg/.test(html), 'no SVG brand substitute');
-  // Footer uses the horizontal file directly.
+  // Footer uses the approved standalone logo file with the same text lockup.
+  const footer = html.match(/<a class="brand brand--footer"[\s\S]*?<\/a>/);
+  assert.ok(footer, 'footer brand lockup missing');
   assert.match(
-    html,
-    /class="brand brand--footer"[\s\S]*?<img[^>]*class="brand__logo"[^>]*src="\.\/assets\/img\/brand\/titan-club-gym-horizontal\.png"[^>]*width="722"[^>]*height="226"/,
+    footer[0],
+    /<img[^>]*class="brand__logo"[^>]*src="\.\/assets\/img\/logo\.webp"[^>]*alt="Logo TITAN CLUB GYM"[^>]*width="192"[^>]*height="192"/,
   );
-  // Favicons use the supplied brand favicon/emblem assets.
-  assert.match(html, /rel="icon"[^>]*href="\.\/assets\/img\/brand\/titan_favicon_circle\.png"/);
-  assert.match(html, /rel="icon"[^>]*href="\.\/assets\/img\/brand\/titan_favicon_circle\.png"/);
-  assert.match(html, /rel="apple-touch-icon"[^>]*href="\.\/assets\/img\/brand\/titan_favicon_circle\.png"/);
-  // Manifest points at brand emblem icons with true non-square sizes.
+  assert.match(footer[0], /<span class="brand__name">TITAN<\/span>/);
+  assert.match(footer[0], /<span class="brand__sub">CLUB GYM<\/span>/);
+  // Favicons use the supplied brand assets.
+  assert.match(html, /rel="icon"[^>]*href="\.\/assets\/img\/brand\/titan_logo_green_gradient\.png"/);
+  assert.match(html, /rel="apple-touch-icon"[^>]*href="\.\/assets\/img\/brand\/titan_logo_green_gradient\.png"/);
+  // Manifest points at brand emblem icons with true non-square sizes and relative scope.
   const manifest = JSON.parse(read('public/manifest.webmanifest'));
   assert.deepEqual(
     manifest.icons.map((i) => [i.src, i.sizes, i.type]),
@@ -100,6 +118,8 @@ test('brand lockup uses the supplied logo files as single complete lockups', () 
       ['./assets/img/brand/titan-emblem-512.png', '408x512', 'image/png'],
     ],
   );
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
   assert.equal(manifest.theme_color, '#04130c');
   assert.equal(manifest.background_color, '#04130c');
 });
@@ -108,16 +128,21 @@ test('footer line is exact', () => {
   assert.ok(html.includes('<p>© TITAN CLUB GYM · Stronger than yesterday</p>'));
 });
 
-test('owner originals are used as-is (no CSS filters or transforms on originals)', () => {
-  // Logo, hero and owner photos must not be recolored/cropped via CSS filters.
+test('owner originals are used as-is (no recoloring filters or logo distortion)', () => {
+  // Owner photos must never be recolored. The approved coach cards intentionally apply
+  // only a subtle brightness/saturation overlay so white text stays legible on the photo.
   assert.ok(
-    !/(?<!backdrop-)filter\s*:\s*[^;]*(?:hue-rotate|saturate|grayscale|invert|brightness|contrast|sepia)/i.test(css),
-    'CSS color filter on images found',
+    !/(?:hue-rotate|grayscale|invert|sepia)\s*\(/i.test(css),
+    'CSS recoloring filter found',
   );
-  // The logo must keep object-fit contain (never stretched or cropped by CSS).
+  // The logo must keep object-fit contain (never stretched or cropped by CSS) and unfiltered.
   assert.match(css, /\.brand__logo\s*\{[^}]*object-fit:\s*contain/s);
-  // Owner mosaic images use natural aspect ratio (height:auto).
+  assert.ok(!/\.brand__logo\s*\{[^}]*filter\s*:/s.test(css), 'logo must not be filtered');
+  // Owner mosaic images use natural aspect ratio (height:auto) and are unfiltered.
   assert.match(css, /\.mosaic-tile img\s*\{[^}]*height:\s*auto/s);
+  assert.ok(!/\.mosaic-tile img\s*\{[^}]*filter\s*:/s.test(css), 'mosaic images must not be filtered');
+  // Coach cards crop their background photo to fill the card (approved layout).
+  assert.match(css, /#coach \.coach-option__img\s*\{[^}]*object-fit:\s*cover/s);
 });
 
 test('no external network calls or storage APIs exist in source', () => {
@@ -163,7 +188,8 @@ test('only verified external URLs appear in the project source', () => {
   }
   // And the exact verified URLs are present.
   const data = read('src/data.js');
-  assert.ok(data.includes('https://docs.google.com/forms/d/e/1FAIpQLSfFBP5KW71EnziS9JIWFlUAQFmVsYnzz7ZVVDfyKSwRD2HbpA/viewform'));
+  assert.ok(data.includes("spinningPageUrl: './spinning.html'"));
+  assert.ok(!data.includes('docs.google.com/forms/d/e/'));
   assert.ok(data.includes('https://maps.app.goo.gl/xoarEe2xJrzr2vb38'));
   assert.ok(data.includes('21629773319'));
 });

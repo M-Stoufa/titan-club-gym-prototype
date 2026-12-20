@@ -285,7 +285,7 @@ async (page) => {
       };
     });
     check('WhatsApp links (>=4) all use verified number + greeting', links.wa.length >= 4 && links.wa.every((h) => h && h.startsWith('https://wa.me/21629773319?text=')), links.wa);
-    check('hero spinning link = verified Google Form', links.spin.length === 1 && links.spin[0] === 'https://docs.google.com/forms/d/e/1FAIpQLSfFBP5KW71EnziS9JIWFlUAQFmVsYnzz7ZVVDfyKSwRD2HbpA/viewform', links.spin);
+    check('hero spinning link = dedicated spinning page', links.spin.length === 1 && links.spin[0] === './spinning.html', links.spin);
     check('maps links verified', links.maps.length >= 2 && links.maps.every((h) => h === 'https://maps.app.goo.gl/xoarEe2xJrzr2vb38'), links.maps);
     check('directions link verified', links.dirs.length === 1 && links.dirs[0] === 'https://www.google.com/maps/dir/?api=1&destination=36.5889937,10.5073487', links.dirs);
     check('tel links verified', links.tel.length >= 2 && links.tel.every((h) => h === 'tel:+21629773319'), links.tel);

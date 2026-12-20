@@ -41,10 +41,7 @@ test('BRAND contains the verified destinations', () => {
   assert.equal(BRAND.phoneDisplay, '29 77 33 19');
   assert.equal(BRAND.phoneHref, 'tel:+21629773319');
   assert.equal(BRAND.whatsappNumber, '21629773319');
-  assert.equal(
-    BRAND.spinningFormUrl,
-    'https://docs.google.com/forms/d/e/1FAIpQLSfFBP5KW71EnziS9JIWFlUAQFmVsYnzz7ZVVDfyKSwRD2HbpA/viewform',
-  );
+  assert.equal(BRAND.spinningPageUrl, './spinning.html');
   assert.equal(BRAND.mapsUrl, 'https://maps.app.goo.gl/xoarEe2xJrzr2vb38');
   assert.equal(BRAND.mapsDirectionsUrl, 'https://www.google.com/maps/dir/?api=1&destination=36.5889937,10.5073487');
   assert.equal(BRAND.mapsEmbedUrl, 'https://maps.google.com/maps?q=36.5889937,10.5073487&z=16&output=embed');

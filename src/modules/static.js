@@ -37,7 +37,9 @@ export function bindLinks() {
     el.setAttribute('href', BRAND.mapsDirectionsUrl);
   });
   $$('[data-spin-link]').forEach((el) => {
-    el.setAttribute('href', BRAND.spinningFormUrl);
+    el.setAttribute('href', BRAND.spinningPageUrl);
+    el.removeAttribute('target');
+    el.removeAttribute('rel');
   });
   $$('[data-map-embed]').forEach((el) => {
     el.setAttribute('src', BRAND.mapsEmbedUrl);

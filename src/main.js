@@ -1,5 +1,4 @@
 import './fonts.css';
-import './styles.css';
 
 import { createLightbox } from './modules/lightbox.js';
 import { bindLinks, hydrateIcons, renderKids, renderPricing } from './modules/static.js';
@@ -14,7 +13,12 @@ import { initPanorama } from './modules/panorama.js';
 import { initGallery, initMosaic } from './modules/gallery.js';
 import { initPosters } from './modules/posters.js';
 import { initInstall } from './modules/install.js';
-import { initMotion } from './modules/motion.js';
+
+// Note: src/modules/motion.js is intentionally not auto-initialised here.
+// The approved GitHub Pages reference (bundle from 2d264af + inline styles)
+// does not run those extra effects (scroll progress bar, floating CTA glow,
+// scroll-to-top button, scroll reveals); keeping them off matches the live design.
+// Spinning booking lives on its own page (spinning.html + src/spinning-main.js).
 
 function init() {
   // 1. Static content + verified links + icons.
@@ -26,9 +30,6 @@ function init() {
 
   // 2. Shared modal.
   const lightbox = createLightbox();
-
-  // 3. Motion effects (guarded against double init).
-  initMotion();
 
   // 3. Interactive modules.
   initHeader();

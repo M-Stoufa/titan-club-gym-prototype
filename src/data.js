@@ -19,10 +19,7 @@ export const BRAND = {
   phoneIntlDisplay: '+216 29 77 33 19',
   phoneHref: 'tel:+21629773319',
   whatsappNumber: '21629773319',
-  // Verified from the live site's CONFIG.spinningForm (used by the hero CTA
-  // and by every "Réserver" link on Spinning classes).
-  spinningFormUrl:
-    'https://docs.google.com/forms/d/e/1FAIpQLSfFBP5KW71EnziS9JIWFlUAQFmVsYnzz7ZVVDfyKSwRD2HbpA/viewform',
+  spinningPageUrl: './spinning.html',
   mapsUrl: 'https://maps.app.goo.gl/xoarEe2xJrzr2vb38',
   mapsDirectionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=36.5889937,10.5073487',
@@ -371,7 +368,7 @@ export const DISCIPLINES = [
     id: 'spinning',
     n: '03',
     title: 'Spinning',
-    text: 'Séances de spinning encadrées, réservation via le formulaire du club.',
+    text: 'Séances de spinning encadrées, réservation en ligne sur la page dédiée.',
     tone: 'green',
     link: '#planning',
     linkLabel: 'Voir les créneaux',

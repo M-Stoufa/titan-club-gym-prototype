@@ -212,9 +212,9 @@ async (page) => {
           .filter((r) => r.book)
           .every(
             (r) =>
-              r.book === 'https://docs.google.com/forms/d/e/1FAIpQLSfFBP5KW71EnziS9JIWFlUAQFmVsYnzz7ZVVDfyKSwRD2HbpA/viewform' &&
-              r.rel === 'noopener' &&
-              r.target === '_blank',
+              r.book === './spinning.html' &&
+              r.rel === null &&
+              r.target === null,
           );
       if (!ok || !spinOk) {
         planningOk = false;

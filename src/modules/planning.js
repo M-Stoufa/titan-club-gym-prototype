@@ -61,7 +61,7 @@ export function initPlanning() {
           </span>
           ${
             c.spin
-              ? `<a class="btn btn--outline btn--sm class-row__action" href="${BRAND.spinningFormUrl}" target="_blank" rel="noopener">Réserver ${icon('arrowRight')}</a>`
+              ? `<a class="btn btn--outline btn--sm class-row__action" href="${BRAND.spinningPageUrl}">Réserver ${icon('arrowRight')}</a>`
               : ''
           }
         </li>`,

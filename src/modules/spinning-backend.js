@@ -1,0 +1,48 @@
+import { supabase, supabaseConfigured } from '../lib/supabase.js';
+
+export async function listSessions() {
+  if (!supabaseConfigured || !supabase) {
+    return { ok: false, code: 'BACKEND_NOT_CONFIGURED', sessions: [] };
+  }
+  const { data, error } = await supabase.rpc('list_spinning_sessions');
+  if (error) return { ok: false, code: 'BACKEND_ERROR', sessions: [], error };
+  return { ok: true, sessions: Array.isArray(data) ? data : [] };
+}
+
+export async function getAvailability(sessionId) {
+  if (!supabaseConfigured || !supabase) {
+    return { ok: false, code: 'BACKEND_NOT_CONFIGURED', data: null };
+  }
+  const { data, error } = await supabase.rpc('get_spinning_session_availability', {
+    p_session_id: sessionId,
+  });
+  if (error) return { ok: false, code: 'BACKEND_ERROR', data: null, error };
+  const row = Array.isArray(data) ? data[0] : null;
+  if (!row) return { ok: false, code: 'SESSION_UNAVAILABLE', data: null };
+  return { ok: true, data: row };
+}
+
+export async function bookBike({ sessionId, bikeNumber, firstName, lastName }) {
+  if (!supabaseConfigured || !supabase) {
+    return { ok: false, code: 'BACKEND_NOT_CONFIGURED' };
+  }
+  const { data, error } = await supabase.rpc('book_spinning_bike', {
+    p_session_id: sessionId,
+    p_bike_number: bikeNumber,
+    p_first_name: firstName,
+    p_last_name: lastName,
+  });
+  if (error) {
+    return { ok: false, code: 'BACKEND_ERROR', error };
+  }
+  const row = Array.isArray(data) ? data[0] : null;
+  if (!row) return { ok: false, code: 'NO_RESULT' };
+  if (!row.success) return { ok: false, code: row.code || 'BOOKING_FAILED' };
+  return {
+    ok: true,
+    code: 'RESERVED',
+    reservationId: row.reservation_id,
+    sessionId: row.session_id,
+    bikeNumber: row.bike_number,
+  };
+}
