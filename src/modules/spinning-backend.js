@@ -46,3 +46,25 @@ export async function bookBike({ sessionId, bikeNumber, firstName, lastName }) {
     bikeNumber: row.bike_number,
   };
 }
+
+export async function cancelBike({ reservationId, token }) {
+  if (!supabaseConfigured || !supabase) {
+    return { ok: false, code: 'BACKEND_NOT_CONFIGURED' };
+  }
+  const { data, error } = await supabase.rpc('cancel_spinning_reservation', {
+    p_reservation_id: reservationId,
+    p_cancellation_token_hash: token,
+  });
+  if (error) {
+    return { ok: false, code: 'BACKEND_ERROR', error };
+  }
+  const row = Array.isArray(data) ? data[0] : null;
+  if (!row) return { ok: false, code: 'NO_RESULT' };
+  if (!row.success) return { ok: false, code: row.code || 'CANCELLATION_ERROR' };
+  return {
+    ok: true,
+    code: 'CANCELLED',
+    reservationId: row.reservation_id,
+    sessionId: row.session_id,
+  };
+}
