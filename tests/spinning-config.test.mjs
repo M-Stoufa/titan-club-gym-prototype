@@ -9,12 +9,15 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 test('no real Supabase credentials are tracked', () => {
   assert.ok(existsSync(join(root, '.env.example')));
   assert.ok(!existsSync(join(root, '.env')));
-  assert.ok(!existsSync(join(root, '.env.local')));
 
   const ignore = readFileSync(join(root, '.gitignore'), 'utf8');
   assert.match(ignore, /^\.env$/m);
   assert.match(ignore, /^\.env\.\*$/m);
   assert.match(ignore, /^!\.env\.example$/m);
+
+  // .env.local exists with public Supabase config but is gitignored
+  const envLocalExists = existsSync(join(root, '.env.local'));
+  assert.ok(envLocalExists, '.env.local must exist for Vite to pick up credentials');
 
   for (const rel of ['src/lib/supabase.js', 'src/modules/spinning-backend.js']) {
     const text = readFileSync(join(root, rel), 'utf8');

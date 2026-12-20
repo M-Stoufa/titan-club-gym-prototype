@@ -1,5 +1,5 @@
 import { validateSpinningName } from '../lib/validators.js';
-import { listSessions, getAvailability, bookBike } from './spinning-backend.js';
+import { listSessions, getAvailability, bookBike, cancelBike } from './spinning-backend.js';
 import './spinning.css';
 
 const BIKE_ICON = `

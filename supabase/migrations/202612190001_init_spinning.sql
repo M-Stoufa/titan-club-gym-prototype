@@ -157,22 +157,18 @@ declare
 begin
   if p_session_id is null then
     return query select false, 'INVALID_SESSION', null::uuid, null::uuid, null::integer;
-    return;
   end;
 
   if p_bike_number is null or p_bike_number < 1 or p_bike_number > 9 then
     return query select false, 'INVALID_BIKE', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   if v_first_name is null or v_first_name = '' or length(v_first_name) > 80 then
     return query select false, 'INVALID_FIRST_NAME', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   if v_last_name is null or v_last_name = '' or length(v_last_name) > 80 then
     return query select false, 'INVALID_LAST_NAME', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   select s.* into v_session
@@ -182,22 +178,18 @@ begin
 
   if not found then
     return query select false, 'SESSION_NOT_FOUND', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   if v_session.status <> 'scheduled' then
     return query select false, 'SESSION_CLOSED', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   if v_session.ends_at <= now() or v_session.starts_at <= now() then
     return query select false, 'SESSION_EXPIRED', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   if v_session.booking_closes_at is not null and v_session.booking_closes_at <= now() then
     return query select false, 'BOOKING_CLOSED', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   if exists (
@@ -207,7 +199,6 @@ begin
       and r.bike_number = p_bike_number
   ) then
     return query select false, 'BIKE_RESERVED', null::uuid, p_session_id, p_bike_number;
-    return;
   end;
 
   begin
@@ -219,7 +210,6 @@ begin
   exception
     when unique_violation then
       return query select false, 'BIKE_RESERVED', null::uuid, p_session_id, p_bike_number;
-      return;
   end;
 
   return query select true, 'RESERVED', v_reservation_id, p_session_id, p_bike_number;
