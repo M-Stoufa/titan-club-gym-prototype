@@ -65,7 +65,7 @@ test('navigation preserves the source names and order', () => {
   const mobileMatch = html.match(/<nav aria-label="Navigation mobile">[\s\S]*?<\/nav>/);
   assert.ok(mobileMatch, 'mobile nav missing');
   const mobileLabels = [
-    ...mobileMatch[0].matchAll(/<a href="#[^"]+">(?:<span[^>]*>[^<]*<\/span>)?([^<]+)<\/a>/g),
+    ...mobileMatch[0].matchAll(/<a href="#[^"]+">[\s\S]*?<span class="mobile-nav__label">([^<]+)<\/span>/g),
   ].map((m) => m[1].trim());
   assert.deepEqual(mobileLabels, expected);
 

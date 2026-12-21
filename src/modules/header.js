@@ -27,6 +27,10 @@ export function initHeader() {
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Fermer le menu');
     header?.classList.add('is-menu-open');
+    document.documentElement.classList.add('menu-open');
+    // Anchor the menu below the sticky header (which can sit under the demo strip at scroll top).
+    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+    menu.style.paddingTop = `${Math.max(0, Math.round(headerBottom)) + 8}px`;
     lockScroll();
     document.addEventListener('keydown', onMenuKeydown);
     window.requestAnimationFrame(() => {
@@ -42,6 +46,7 @@ export function initHeader() {
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Ouvrir le menu');
     header?.classList.remove('is-menu-open');
+    document.documentElement.classList.remove('menu-open');
     unlockScroll();
     document.removeEventListener('keydown', onMenuKeydown);
     if (returnFocus) toggle.focus({ preventScroll: true });
