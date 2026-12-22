@@ -324,7 +324,7 @@
                 <span class="spinning__result-check spin-result__check" aria-hidden="true">
                   <span class="icon-slot" data-icon="check"></span>
                 </span>
-                <p class="spin-label">Réservation confirmée</p>
+                <p class="spin-label" id="spinningResultLabel">Réservation confirmée</p>
                 <h3 class="spin-result__title" id="spinningResultTitle">Ta place est réservée.</h3>
                 <p class="spin-result__lead" id="spinningResultNote">
                   Ta réservation a bien été enregistrée. Présente-toi 5 minutes avant le début du
@@ -344,9 +344,158 @@
                     <dd id="spinningResultBike">—</dd>
                   </div>
                 </dl>
-                <button class="btn btn--outline btn--block spinning__edit" id="spinningEdit" type="button">
-                  Modifier mon choix
+
+                <div class="spinning__credentials" id="spinningCredentials" hidden>
+                  <p class="spinning__credentials-title">Tes accès pour gérer ta réservation</p>
+                  <dl class="spinning__credentials-list">
+                    <div>
+                      <dt>Référence</dt>
+                      <dd><code id="refValue">—</code></dd>
+                    </div>
+                    <div>
+                      <dt>Code d’annulation</dt>
+                      <dd><code id="codeValue">—</code></dd>
+                    </div>
+                  </dl>
+                  <p class="spinning__credentials-note">
+                    Conserve ces informations : elles permettent de changer de vélo ou d’annuler.
+                  </p>
+                </div>
+
+                <p
+                  class="spinning__result-status"
+                  id="spinningResultStatus"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+
+                <div class="spinning__result-actions" id="spinningResultActions" hidden>
+                  <button
+                    class="btn btn--outline btn--block spinning__edit"
+                    id="spinningChangeToggle"
+                    type="button"
+                  >
+                    Changer de vélo
+                  </button>
+                  <button
+                    class="btn btn--outline btn--block spinning__edit spinning__btn-danger"
+                    id="spinningCancelStart"
+                    type="button"
+                  >
+                    Annuler ma réservation
+                  </button>
+                </div>
+
+                <div class="spinning__manage-panel" id="spinningChangePanel" hidden>
+                  <h4 class="spinning__panel-title">Changer de vélo</h4>
+                  <p class="spinning__panel-lead" id="spinningChangeLead">
+                    Choisis un nouveau vélo disponible pour cette séance.
+                  </p>
+                  <div
+                    class="spinning__bike-grid spinning__bike-grid--change"
+                    id="spinningChangeBikes"
+                    role="group"
+                    aria-label="Choisir un nouveau vélo"
+                  ></div>
+                  <p class="spinning__error spin-error" id="spinningChangeError" role="alert"></p>
+                  <div class="spinning__panel-actions">
+                    <button
+                      class="btn btn--primary btn--block"
+                      id="spinningChangeConfirm"
+                      type="button"
+                      disabled
+                    >
+                      Confirmer le changement
+                    </button>
+                    <button
+                      class="btn btn--outline btn--block"
+                      id="spinningChangeCancel"
+                      type="button"
+                    >
+                      Retour
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="spinning__manage-panel spinning__manage-panel--danger"
+                  id="spinningCancelPanel"
+                  hidden
+                >
+                  <h4 class="spinning__panel-title">Annuler ta réservation</h4>
+                  <p class="spinning__panel-lead" id="spinningCancelLead">
+                    Cette action libère ton vélo définitivement.
+                  </p>
+                  <p class="spinning__error spin-error" id="spinningCancelError" role="alert"></p>
+                  <div class="spinning__panel-actions">
+                    <button
+                      class="btn btn--primary btn--block spinning__btn-danger-solid"
+                      id="spinningCancelConfirm"
+                      type="button"
+                    >
+                      Confirmer l’annulation
+                    </button>
+                    <button
+                      class="btn btn--outline btn--block"
+                      id="spinningCancelBack"
+                      type="button"
+                    >
+                      Garder ma réservation
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  class="btn btn--outline btn--block spinning__edit"
+                  id="spinningEdit"
+                  type="button"
+                >
+                  Réserver une autre séance
                 </button>
+              </div>
+
+              <div class="spinning__manage" id="spinningManage">
+                <p class="spin-label">Gérer ma réservation</p>
+                <p class="spinning__manage-lead">
+                  Déjà réservé ? Entre ta référence et ton code d’annulation pour retrouver,
+                  changer ou annuler ta réservation.
+                </p>
+                <form class="spinning__manage-form" id="spinningManageForm" novalidate>
+                  <div class="spin-field">
+                    <label for="spinningManageRef">Référence de réservation</label>
+                    <input
+                      id="spinningManageRef"
+                      name="reference"
+                      type="text"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="ex. 4a2fa499-08e3-4863-9c60-82ae9b2f0edb"
+                    />
+                  </div>
+                  <div class="spin-field">
+                    <label for="spinningManageCode">Code d’annulation</label>
+                    <input
+                      id="spinningManageCode"
+                      name="code"
+                      type="text"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="Code remis lors de la réservation"
+                    />
+                  </div>
+                  <p
+                    class="spinning__error spin-error"
+                    id="spinningManageError"
+                    role="alert"
+                  ></p>
+                  <button
+                    class="btn btn--outline btn--block spinning__edit"
+                    id="spinningManageSubmit"
+                    type="submit"
+                  >
+                    Retrouver ma réservation
+                  </button>
+                </form>
               </div>
             </aside>
           </div>

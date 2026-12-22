@@ -1,6 +1,7 @@
 -- Create RPC: change_spinning_reservation_bike
--- Allows a visitor to change their reserved bike within the same session
--- Protected by reservation reference and cancellation token
+-- Allows a visitor to change their reserved bike within the same session.
+-- Protected by reservation reference and cancellation code (SHA-256 hashed in DB).
+-- SECURITY DEFINER: spinning tables are revoked from anon; the function validates access itself.
 CREATE OR REPLACE FUNCTION public.change_spinning_reservation_bike(
   p_reservation_id UUID,
   p_cancellation_token TEXT,
@@ -8,79 +9,96 @@ CREATE OR REPLACE FUNCTION public.change_spinning_reservation_bike(
 )
 RETURNS JSON
 LANGUAGE plpgsql
-STABLE
-AS \$\$
+SECURITY DEFINER
+SET search_path = public, extensions, pg_temp
+AS $$
 DECLARE
   v_reservation public.spinning_reservations%rowtype;
   v_session public.spinning_sessions%rowtype;
-  v_old_bike INTEGER;
   v_bike_count INTEGER;
-  v_result JSON;
 BEGIN
-  -- Validate reservation ID
   IF p_reservation_id IS NULL THEN
-    RETURN json_build_object('ok', false, 'error', 'Référence de réservation requise.');
+    RETURN json_build_object('ok', false, 'code', 'RESERVATION_NOT_FOUND', 'error', 'Référence de réservation requise.');
   END IF;
 
-  -- Locate the reservation
+  IF p_cancellation_token IS NULL OR btrim(p_cancellation_token) = '' THEN
+    RETURN json_build_object('ok', false, 'code', 'INVALID_TOKEN', 'error', 'Code d’annulation requis.');
+  END IF;
+
+  IF p_new_bike_number IS NULL OR p_new_bike_number < 1 OR p_new_bike_number > 9 THEN
+    RETURN json_build_object('ok', false, 'code', 'INVALID_BIKE', 'error', 'Numéro de vélo invalide. Choisis un numéro entre 1 et 9.');
+  END IF;
+
   SELECT s.* INTO v_reservation
   FROM public.spinning_reservations s
-  WHERE s.id = p_reservation_id;
+  WHERE s.id = p_reservation_id
+  FOR UPDATE;
 
   IF NOT FOUND THEN
-    RETURN json_build_object('ok', false, 'error', 'Réservation introuvable.');
+    RETURN json_build_object('ok', false, 'code', 'RESERVATION_NOT_FOUND', 'error', 'Réservation introuvable. Vérifie ta référence.');
   END IF;
 
-  -- Check already cancelled
   IF v_reservation.cancelled_at IS NOT NULL THEN
-    RETURN json_build_object('ok', false, 'error', 'Cette réservation a déjà été annulée.');
+    RETURN json_build_object('ok', false, 'code', 'ALREADY_CANCELLED', 'error', 'Cette réservation a déjà été annulée.');
   END IF;
 
-  -- Check session has not started
   SELECT s.* INTO v_session
   FROM public.spinning_sessions s
   WHERE s.id = v_reservation.session_id;
 
-  IF v_session.status != 'scheduled' THEN
-    RETURN json_build_object('ok', false, 'error', 'La séance n\'est plus ouverte à la réservation.');
+  IF NOT FOUND OR v_session.status <> 'scheduled' THEN
+    RETURN json_build_object('ok', false, 'code', 'SESSION_CLOSED', 'error', 'Cette séance n’est plus ouverte à la réservation.');
   END IF;
 
   IF v_session.starts_at <= now() THEN
-    RETURN json_build_object('ok', false, 'error', 'L\'annulation n\'est plus possible, la séance a déjà commencé.');
+    RETURN json_build_object('ok', false, 'code', 'SESSION_STARTED', 'error', 'Le changement n’est plus possible, la séance a déjà commencé.');
   END IF;
 
-  -- Verify cancellation token matches (token is stored as SHA-256 hash)
-  IF v_reservation.cancellation_token IS NULL THEN
-    RETURN json_build_object('ok', false, 'error', 'Aucun code de cancellation pour cette réservation.');
-  ELSIF v_reservation.cancellation_token != encode(digest(p_cancellation_token::text, 'sha256'), 'hex') THEN
-    RETURN json_build_object('ok', false, 'error', 'Le code de cancellation est invalide.');
+  IF v_reservation.cancellation_token IS NULL
+     OR v_reservation.cancellation_token <> encode(digest(btrim(p_cancellation_token), 'sha256'), 'hex') THEN
+    RETURN json_build_object('ok', false, 'code', 'INVALID_TOKEN', 'error', 'Code d’annulation invalide.');
   END IF;
 
-  -- Validate new bike number
-  IF p_new_bike_number < 1 OR p_new_bike_number > 9 THEN
-    RETURN json_build_object('ok', false, 'error', 'Numéro de vélo invalide. Choisis un numéro entre 1 et 9.');
+  IF p_new_bike_number = v_reservation.bike_number THEN
+    RETURN json_build_object(
+      'ok', true,
+      'message', 'Ton vélo est déjà le numéro ' || p_new_bike_number || '.',
+      'old_bike', v_reservation.bike_number,
+      'new_bike', p_new_bike_number,
+      'reservation_id', v_reservation.id,
+      'session_id', v_reservation.session_id
+    );
   END IF;
 
-  -- Check that the new bike is not already reserved in this session
   SELECT count(*) INTO v_bike_count
-  FROM public.spinning_reservations
-  WHERE session_id = v_reservation.session_id
-    AND bike_number = p_new_bike_number
-    AND cancelled_at IS NULL;
+  FROM public.spinning_reservations r
+  WHERE r.session_id = v_reservation.session_id
+    AND r.bike_number = p_new_bike_number
+    AND r.cancelled_at IS NULL
+    AND r.id <> p_reservation_id;
 
   IF v_bike_count > 0 THEN
-    RETURN json_build_object('ok', false, 'error', 'Ce vélo est d\'jà réservé pour cette séance. Choisis un autre vélo.');
+    RETURN json_build_object('ok', false, 'code', 'BIKE_RESERVED', 'error', 'Ce vélo est déjà réservé pour cette séance. Choisis un autre vélo.');
   END IF;
 
-  -- Update the bike number
-  UPDATE public.spinning_reservations
-  SET bike_number = p_new_bike_number,
-      updated_at = now()
-  WHERE id = p_reservation_id;
+  BEGIN
+    UPDATE public.spinning_reservations
+    SET bike_number = p_new_bike_number
+    WHERE id = p_reservation_id;
+  EXCEPTION WHEN unique_violation THEN
+    RETURN json_build_object('ok', false, 'code', 'BIKE_RESERVED', 'error', 'Ce vélo est déjà réservé pour cette séance. Choisis un autre vélo.');
+  END;
 
-  RETURN json_build_object('ok', true, 'message', 'Ton vélo a été changé avec succès.',
-                           'old_bike', v_reservation.bike_number,
-                           'new_bike', p_new_bike_number,
-                           'reservation_id', v_reservation.id);
+  RETURN json_build_object(
+    'ok', true,
+    'message', 'Ton vélo a été changé : vélo ' || p_new_bike_number || '.',
+    'old_bike', v_reservation.bike_number,
+    'new_bike', p_new_bike_number,
+    'reservation_id', v_reservation.id,
+    'session_id', v_reservation.session_id
+  );
 END
-\$\$;
+$$;
+
+revoke all on function public.change_spinning_reservation_bike(uuid, text, integer) from public;
+grant execute on function public.change_spinning_reservation_bike(uuid, text, integer) to anon, authenticated;

@@ -1391,6 +1391,211 @@
   }
 }
 
+/* ── Gestion de réservation (référence, code, changement, annulation) ───── */
+
+.spinning__credentials {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed rgba(139, 232, 50, 0.42);
+  border-radius: 16px;
+  background: rgba(92, 187, 18, 0.08);
+}
+
+.spinning__credentials-title {
+  margin: 0 0 0.55rem;
+  color: var(--green-bright);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spinning__credentials-list {
+  margin: 0;
+  padding: 0;
+}
+
+.spinning__credentials-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.42rem 0;
+  border-top: 1px solid rgba(139, 232, 50, 0.16);
+}
+
+.spinning__credentials-list > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.spinning__credentials-list dt {
+  color: var(--muted-2);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spinning__credentials-list dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.spinning__credentials-list code {
+  display: block;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.spinning__credentials-note {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.spinning__result-status {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.spinning__result-status:empty {
+  display: none;
+}
+
+.spinning__result-status[data-state="success"] {
+  color: var(--green-bright);
+}
+
+.spinning__result-status[data-state="error"] {
+  color: var(--danger);
+}
+
+.spinning__result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.btn.spinning__btn-danger {
+  border-color: rgba(255, 107, 107, 0.42);
+  color: #ffb3b3;
+}
+
+.btn.spinning__btn-danger:hover {
+  border-color: var(--danger);
+  color: #fff;
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.btn.spinning__btn-danger-solid {
+  background: linear-gradient(135deg, #e5484d, #b3261e);
+  border-color: rgba(255, 107, 107, 0.65);
+  color: #fff;
+}
+
+.btn.spinning__btn-danger-solid:hover {
+  background: linear-gradient(135deg, #f05a60, #c62d25);
+}
+
+.spinning__manage-panel {
+  width: 100%;
+  margin: 0 0 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.spinning__manage-panel--danger {
+  border-color: rgba(255, 107, 107, 0.32);
+}
+
+.spinning__panel-title {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.spinning__panel-lead {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.spinning__bike-grid--change {
+  margin-bottom: 0.4rem;
+}
+
+.spinning__panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.spinning__panel-actions .btn {
+  min-height: 46px;
+}
+
+.spinning__manage {
+  margin-top: 1.2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.spinning__manage-lead {
+  margin: 0.4rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.spinning__manage-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.spinning__manage-form .spin-field input[type="text"] {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.spinning__manage-form .btn {
+  width: 100%;
+  min-height: 46px;
+}
+
+.spinning__bike.is-current {
+  border-style: dashed;
+  border-color: var(--green-bright);
+  background: rgba(92, 187, 18, 0.1);
+}
+
+.spinning__bike.is-current .spinning__bike-number,
+.spinning__bike.is-current .spinning__bike-state {
+  color: var(--green-bright);
+}
+
+.spinning__bike.is-current.is-selected {
+  border-style: solid;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spinning__bike,
   .spinning__bike-art,

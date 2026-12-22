@@ -1,17 +1,18 @@
 -- Create RPC: submit_giveaway_entry
--- Anonymous visitors can submit one entry; duplicates are rejected
+-- Anonymous visitors can submit one entry; duplicates are rejected.
+-- SECURITY DEFINER so the duplicate check sees all rows (RLS otherwise hides them from anon).
 CREATE OR REPLACE FUNCTION public.submit_giveaway_entry(
   p_full_name TEXT,
   p_phone TEXT
 )
 RETURNS JSON
 LANGUAGE plpgsql
-STABLE
-AS \$\$
+SECURITY DEFINER
+SET search_path = public
+AS $$
 DECLARE
   v_normalized TEXT;
   v_dup_count INTEGER;
-  v_result JSON;
 BEGIN
   -- Validate name
   IF p_full_name IS NULL OR trim(p_full_name) = '' THEN
@@ -36,13 +37,13 @@ BEGIN
   WHERE normalized_phone = v_normalized;
 
   IF v_dup_count > 0 THEN
-    RETURN json_build_object('ok', false, 'error', 'Cette adresse telephone a déj\xe9 particip\xe9.');
+    RETURN json_build_object('ok', false, 'error', 'Ce numéro de téléphone a déjà participé.');
   END IF;
 
   -- Insert the entry
   INSERT INTO public.giveaway_entries (full_name, phone, normalized_phone)
   VALUES (p_full_name, p_phone, v_normalized);
 
-  RETURN json_build_object('ok', true, 'message', 'Ta participation a \xe9t\xe9 enregistr\xe9e. Bonne chance !');
+  RETURN json_build_object('ok', true, 'message', 'Ta participation a été enregistrée. Bonne chance !');
 END
-\$\$;
+$$;

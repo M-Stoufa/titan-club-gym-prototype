@@ -17,3 +17,6 @@ CREATE POLICY "Allow anonymous submit" ON public.giveaway_entries
 -- Prevent anonymous visitors from reading or enumerating entries
 CREATE POLICY "Restrict anonymous read" ON public.giveaway_entries
   FOR ALL USING (false);
+
+-- All anonymous access goes through the SECURITY DEFINER RPCs only
+REVOKE ALL ON TABLE public.giveaway_entries FROM anon, authenticated;
