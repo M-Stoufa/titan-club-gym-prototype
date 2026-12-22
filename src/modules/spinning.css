@@ -1558,8 +1558,60 @@
   border-top: 1px solid var(--line);
 }
 
+.spinning__manage-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.spinning__manage-toggle:hover {
+  border-color: rgba(139, 232, 50, 0.45);
+  background: rgba(92, 187, 18, 0.08);
+}
+
+.spinning__manage-toggle:focus-visible {
+  outline: 2px solid var(--green-bright);
+  outline-offset: 2px;
+}
+
+.spinning__manage-chevron {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--green-bright);
+  transition: transform 0.2s ease;
+}
+
+.spinning__manage.is-open .spinning__manage-chevron {
+  transform: rotate(180deg);
+}
+
+.spinning__manage-body {
+  padding-top: 0.85rem;
+}
+
+.spinning__manage-body[hidden] {
+  display: none;
+}
+
 .spinning__manage-lead {
-  margin: 0.4rem 0 0.8rem;
+  margin: 0 0 0.8rem;
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1.5;
@@ -1599,6 +1651,8 @@
 @media (prefers-reduced-motion: reduce) {
   .spinning__bike,
   .spinning__bike-art,
+  .spinning__manage-toggle,
+  .spinning__manage-chevron,
   .spin-result,
   .spin-back .icon-slot,
   .spin-notice[data-state="loading"] .spin-notice__icon {

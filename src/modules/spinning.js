@@ -279,6 +279,8 @@ export function initSpinning() {
   const cancelConfirm = document.querySelector('#spinningCancelConfirm');
   const cancelBack = document.querySelector('#spinningCancelBack');
   const manageForm = document.querySelector('#spinningManageForm');
+  const manageToggle = document.querySelector('#spinningManageToggle');
+  const manageBody = document.querySelector('#spinningManageBody');
   const manageRef = document.querySelector('#spinningManageRef');
   const manageCode = document.querySelector('#spinningManageCode');
   const manageError = document.querySelector('#spinningManageError');
@@ -492,6 +494,23 @@ export function initSpinning() {
 
   /* ── Reservation management (reference + cancellation code) ─────────────── */
 
+  let manageOpen = false;
+
+  function setManageOpen(open, { focus = false } = {}) {
+    if (!manageToggle || !manageBody) return;
+    manageOpen = open;
+    manageBody.hidden = !open;
+    manageToggle.setAttribute('aria-expanded', String(open));
+    manageToggle.closest('.spinning__manage')?.classList.toggle('is-open', open);
+    if (!open) {
+      manageError.textContent = '';
+      manageRef.removeAttribute('aria-invalid');
+      manageCode.removeAttribute('aria-invalid');
+    } else if (focus) {
+      manageRef.focus();
+    }
+  }
+
   function resetManagePanels() {
     changePanel.hidden = true;
     cancelPanel.hidden = true;
@@ -532,6 +551,7 @@ export function initSpinning() {
 
     setResultStatus('');
     resetManagePanels();
+    setManageOpen(false);
     form.hidden = true;
     result.hidden = false;
     if (focus) result.focus();
@@ -690,12 +710,17 @@ export function initSpinning() {
     const reference = manageRef.value.trim();
     const code = manageCode.value.trim();
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    manageRef.removeAttribute('aria-invalid');
+    manageCode.removeAttribute('aria-invalid');
     if (!reference || !code) {
+      if (!reference) manageRef.setAttribute('aria-invalid', 'true');
+      if (!code) manageCode.setAttribute('aria-invalid', 'true');
       manageError.textContent = errorCopy.INVALID_INPUT;
       (!reference ? manageRef : manageCode).focus();
       return;
     }
-    if (!uuidPattern.test(reference)) {
+    if (!demoRequested && !uuidPattern.test(reference)) {
+      manageRef.setAttribute('aria-invalid', 'true');
       manageError.textContent = 'Référence invalide. Copie-la telle qu’elle apparaît après ta réservation.';
       manageRef.focus();
       return;
@@ -895,6 +920,17 @@ export function initSpinning() {
     cancelPanel.hidden = true;
     cancelError.textContent = '';
     setResultStatus('');
+  });
+
+  manageToggle?.addEventListener('click', () => {
+    setManageOpen(!manageOpen, { focus: !manageOpen });
+  });
+
+  [manageRef, manageCode].forEach((input) => {
+    input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
+      if (manageError.textContent) manageError.textContent = '';
+    });
   });
 
   manageForm.addEventListener('submit', handleManageSubmit);

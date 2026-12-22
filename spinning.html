@@ -455,47 +455,65 @@
               </div>
 
               <div class="spinning__manage" id="spinningManage">
-                <p class="spin-label">Gérer ma réservation</p>
-                <p class="spinning__manage-lead">
-                  Déjà réservé ? Entre ta référence et ton code d’annulation pour retrouver,
-                  changer ou annuler ta réservation.
-                </p>
-                <form class="spinning__manage-form" id="spinningManageForm" novalidate>
-                  <div class="spin-field">
-                    <label for="spinningManageRef">Référence de réservation</label>
-                    <input
-                      id="spinningManageRef"
-                      name="reference"
-                      type="text"
-                      autocomplete="off"
-                      spellcheck="false"
-                      placeholder="ex. 4a2fa499-08e3-4863-9c60-82ae9b2f0edb"
-                    />
-                  </div>
-                  <div class="spin-field">
-                    <label for="spinningManageCode">Code d’annulation</label>
-                    <input
-                      id="spinningManageCode"
-                      name="code"
-                      type="text"
-                      autocomplete="off"
-                      spellcheck="false"
-                      placeholder="Code remis lors de la réservation"
-                    />
-                  </div>
-                  <p
-                    class="spinning__error spin-error"
-                    id="spinningManageError"
-                    role="alert"
-                  ></p>
-                  <button
-                    class="btn btn--outline btn--block spinning__edit"
-                    id="spinningManageSubmit"
-                    type="submit"
+                <button
+                  class="spinning__manage-toggle"
+                  id="spinningManageToggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="spinningManageBody"
+                >
+                  <span class="spin-label">Gérer ma réservation</span>
+                  <svg
+                    class="spinning__manage-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    Retrouver ma réservation
-                  </button>
-                </form>
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="spinning__manage-body" id="spinningManageBody" hidden>
+                  <p class="spinning__manage-lead">
+                    Déjà réservé ? Entre ta référence et ton code d’annulation pour retrouver,
+                    changer ou annuler ta réservation.
+                  </p>
+                  <form class="spinning__manage-form" id="spinningManageForm" novalidate>
+                    <div class="spin-field">
+                      <label for="spinningManageRef">Référence de réservation</label>
+                      <input
+                        id="spinningManageRef"
+                        name="reference"
+                        type="text"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="Référence reçue après la réservation"
+                      />
+                    </div>
+                    <div class="spin-field">
+                      <label for="spinningManageCode">Code d’annulation</label>
+                      <input
+                        id="spinningManageCode"
+                        name="code"
+                        type="text"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="Code reçu après la réservation"
+                      />
+                    </div>
+                    <p
+                      class="spinning__error spin-error"
+                      id="spinningManageError"
+                      role="alert"
+                    ></p>
+                    <button
+                      class="btn btn--outline btn--block spinning__edit"
+                      id="spinningManageSubmit"
+                      type="submit"
+                    >
+                      Retrouver ma réservation
+                    </button>
+                  </form>
+                </div>
               </div>
             </aside>
           </div>
